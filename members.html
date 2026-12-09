@@ -47,61 +47,44 @@
       それぞれ異なる個性と魅力を持つCoCoとKYOYA。
       2人が織りなすEMOTiONの世界をお楽しみください。
     </p>
+    <div class="member-tabs">
 
-    <div class="member-grid">
+  <button class="member-tab active" data-member="kyoya">
+    KYOYA
+  </button>
 
-      <!-- KYOYA -->
-      <article class="member-card">
-        <img src="images/kyoya.png" alt="KYOYA" class="member-image">
-        <h3>KYOYA</h3>
-        <p>EMOTiON MEMBER</p>
+  <button class="member-tab" data-member="coco">
+    CoCo
+  </button>
 
-        <p class="profile-text">
-          真面目・堅実・誠実をモットーとする人物。
-          冷静な視点と探究心を持ち、
-          EMOTiONの世界を支える。
-        </p>
-        <p class="profile-text">
-          EMOTiONに入る前はKから始まる難関私立大学の文系学生
-          
-          <p>就職活動と並行して様々な音楽グループのオーディションを受けるも落選。そして、就活では大手外資系コンサルティング会社の内定をとるも</p>
-          <p>辞退してEMOTiONに入ることを決意！</p>
-        </p>
+</div>
 
+<div class="profile-panel">
 
-        <div class="profile-details">
-          <p><span>ROLE</span> 正統派担当</p>
-          <p><span>PERSONALITY</span> 真面目・堅実・誠実</p>
-          <p><span>HOBBY</span> 筋トレ・読書</p>
-        </div>
-      </article>
+  <img
+    id="member-image"
+    src="images/kyoya.png"
+    alt="KYOYA"
+    class="member-image"
+  >
 
-      <!-- CoCo -->
-      <article class="member-card">
-        <img src="images/coco.png" alt="CoCo" class="member-image">
-        <h3>CoCo</h3>
-        <p>EMOTiON MEMBER</p>
+  <h3 id="member-name">KYOYA</h3>
 
-        <p class="profile-text">
-          明るく自由奔放な盛り上げ担当。
-          人を楽しませることが大好き。
-          音楽や企画を通して、みんなに笑顔を届ける。
-        </p>
-        <p class="profile-text">
-          <p>EMOTiONに入る前は歌舞伎町でスカウトされメンコンの世界に</p>
-          <p>主に歌舞伎町や池袋でメンコンとして働き何か一発当てようと</p>
-          <p>決意してEMOTiONに入ることを決意！</p>
-        </p>
+  <p>EMOTiON MEMBER</p>
 
+  <p id="member-description" class="profile-text">
+    真面目・堅実・誠実をモットーとする人物。
+    冷静な視点と探究心を持ち、
+    EMOTiONの世界を支える。
+  </p>
 
-        <div class="profile-details">
-          <p><span>ROLE</span> 盛り上げ担当</p>
-          <p><span>PERSONALITY</span> 明るい・自由奔放</p>
-          <p><span>HOBBY</span> ゲーム・コスプレ・酒</p>
-        </div>
-      </article>
+  <div id="member-details" class="profile-details">
+    <p><span>ROLE</span> 正統派担当</p>
+    <p><span>PERSONALITY</span> 真面目・堅実・誠実</p>
+    <p><span>HOBBY</span> 筋トレ・読書</p>
+  </div>
 
-    </div>
+</div>
   </section>
 
   <section class="section music">
@@ -120,6 +103,65 @@
 <footer>
   © 2026 EMOTiON OFFICIAL
 </footer>
+<script>
 
+const members = {
+
+  kyoya: {
+    name: "KYOYA",
+    image: "images/kyoya.png",
+    description: "真面目・堅実・誠実をモットーとする人物。冷静な視点と探究心を持ち、EMOTiONの世界を支える。",
+    role: "正統派担当",
+    personality: "真面目・堅実・誠実",
+    hobby: "筋トレ・読書"
+  },
+
+  coco: {
+    name: "CoCo",
+    image: "images/coco.png",
+    description: "明るく自由奔放な盛り上げ担当。人を楽しませることが大好き。音楽や企画を通して、みんなに笑顔を届ける。",
+    role: "盛り上げ担当",
+    personality: "明るい・自由奔放",
+    hobby: "ゲーム・コスプレ・酒"
+  }
+
+};
+
+const memberImage = document.getElementById("member-image");
+const memberName = document.getElementById("member-name");
+const memberDescription = document.getElementById("member-description");
+const memberDetails = document.getElementById("member-details");
+
+const buttons = document.querySelectorAll(".member-tab");
+
+buttons.forEach((button) => {
+
+  button.addEventListener("click", () => {
+
+    const selectedMember = button.dataset.member;
+    const profile = members[selectedMember];
+
+    memberImage.src = profile.image;
+    memberImage.alt = profile.name;
+    memberName.textContent = profile.name;
+    memberDescription.textContent = profile.description;
+
+    memberDetails.innerHTML = `
+      <p><span>ROLE</span> ${profile.role}</p>
+      <p><span>PERSONALITY</span> ${profile.personality}</p>
+      <p><span>HOBBY</span> ${profile.hobby}</p>
+    `;
+
+    buttons.forEach((btn) => {
+      btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+  });
+
+});
+
+</script>
 </body>
 </html>
