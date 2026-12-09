@@ -1583,3 +1583,137 @@ footer {
   font-weight: bold;
   letter-spacing: 1px;
 }
+
+/* =================================
+   SMARTPHONE RESPONSIVE
+================================= */
+
+@media (max-width: 700px) {
+
+  /* ヘッダー・ナビゲーション */
+  header {
+    padding: 12px 5%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .logo {
+    width: 100%;
+    text-align: center;
+  }
+
+  nav {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 14px;
+  }
+
+  nav a {
+    font-size: 9px;
+    white-space: nowrap;
+  }
+
+  /* HOME：メンバー紹介 */
+  .home-member-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .home-member-image {
+    height: clamp(300px, 90vw, 420px);
+  }
+
+  .home-member-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* HOME：おすすめ楽曲 */
+  .featured-track,
+  .new-generation-card {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 20px;
+  }
+
+  /* SNS・活動紹介・動画 */
+  .social-grid,
+  .activity-grid,
+  .video-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  /* ディスコグラフィー */
+  .discography-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .discography-item {
+    padding: 12px;
+  }
+
+  .discography-item h3 {
+    font-size: 15px;
+  }
+
+  /* メンバー画像 */
+  .member-image {
+    width: 100%;
+    height: clamp(260px, 85vw, 380px);
+    object-fit: contain;
+    transform: none !important;
+  }
+
+  /* プロフィール */
+  .profile-panel {
+    width: 100%;
+    padding: 25px 18px;
+  }
+
+  .profile-panel .profile-text {
+    font-size: 15px;
+  }
+
+  .profile-panel .profile-details span {
+    width: auto;
+    margin-right: 10px;
+  }
+
+  /* メンバー切り替えボタン */
+  .member-tabs {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .member-tab {
+    padding: 11px 25px;
+    font-size: 14px;
+  }
+
+}
+
+/* 小型スマートフォン */
+@media (max-width: 400px) {
+
+  .discography-list {
+    grid-template-columns: 1fr;
+  }
+
+  nav {
+    gap: 8px 11px;
+  }
+
+  nav a {
+    font-size: 8px;
+  }
+
+  .member-tab {
+    padding: 10px 20px;
+  }
+
+}
