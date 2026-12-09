@@ -1717,3 +1717,299 @@ footer {
   }
 
 }
+
+/* ハンバーガーメニュー */
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid #00eaff;
+  padding: 10px;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 25px;
+  height: 2px;
+  margin: 5px 0;
+  background: #00eaff;
+  transition: 0.3s;
+}
+
+/* スマートフォン */
+@media (max-width: 700px) {
+
+  .menu-toggle {
+    display: block;
+  }
+
+  header {
+    position: relative;
+  }
+
+  header nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 25px 0;
+  }
+
+  header nav.active {
+    display: flex;
+  }
+
+  .menu-toggle.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+}
+
+/* =================================
+   MOBILE HERO DESIGN FIX
+================================= */
+
+@media (max-width: 700px) {
+
+  /* ヘッダー */
+  header {
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    padding: 15px;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  .menu-toggle {
+    width: 48px;
+    height: 44px;
+    padding: 8px;
+  }
+
+  /* メインビジュアル */
+  .hero {
+    min-height: 650px;
+    padding: 0;
+    align-items: center;
+  }
+
+  /* 背景画像を画面いっぱいに表示 */
+  .hero-image {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .hero-overlay {
+    background: rgba(5, 5, 15, 0.55);
+  }
+
+  /* テキスト全体 */
+  .hero-content {
+    width: 100%;
+    max-width: none;
+    padding: 55px 6%;
+  }
+
+  /* キャッチコピー */
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    margin-bottom: 15px;
+  }
+
+  /* EMOTiONロゴ */
+  .hero h1 {
+    font-size: clamp(38px, 10.5vw, 52px);
+    letter-spacing: 1px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  /* 日本語キャッチコピー */
+  .tagline {
+    font-size: 22px;
+    line-height: 1.7;
+    margin-top: 18px;
+  }
+
+  /* 説明文 */
+  .description {
+    font-size: 12px;
+    line-height: 2;
+    margin-top: 18px;
+  }
+
+  /* ボタン */
+  .hero-button {
+    margin-top: 25px;
+    padding: 14px 20px;
+    font-size: 10px;
+    max-width: 100%;
+  }
+
+}
+
+/* =================================
+   MOBILE DRAWER MENU
+================================= */
+
+@media (max-width: 700px) {
+
+  /* ヘッダー */
+  header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 22px;
+    min-height: 85px;
+    position: relative;
+    z-index: 1000;
+  }
+
+  .logo {
+    width: auto;
+    text-align: left;
+    font-size: 25px;
+  }
+
+  /* ハンバーガーボタン */
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    width: 48px;
+    height: 48px;
+    padding: 10px;
+    background: transparent;
+    border: 1px solid #00eaff;
+    cursor: pointer;
+    z-index: 1002;
+  }
+
+  .menu-toggle span {
+    width: 25px;
+    height: 2px;
+    margin: 0;
+    background: #00eaff;
+    transition: 0.3s;
+  }
+
+  /* 三本線から×へ */
+  .menu-toggle.active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  .menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle.active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  /* ドロワー本体 */
+  header nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(82%, 340px);
+    height: 100vh;
+    height: 100dvh;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+
+    gap: 0;
+    padding: 40px 30px;
+
+    background: rgba(8, 7, 22, 0.98);
+    border-left: 1px solid #00eaff;
+    box-shadow: -10px 0 35px rgba(0, 234, 255, 0.12);
+
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform 0.35s ease, visibility 0.35s;
+    z-index: 1001;
+  }
+
+  header nav.active {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  /* ドロワーのタイトル */
+  .drawer-title {
+    color: #00eaff;
+    font-size: 13px;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(0, 234, 255, 0.35);
+  }
+
+  /* メニュー項目 */
+  header nav a {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    color: #ffffff;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-decoration: none;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  header nav a:hover {
+    color: #00eaff;
+  }
+
+  /* 背景の暗いオーバーレイ */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.35s;
+    z-index: 999;
+  }
+
+  .drawer-backdrop.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+}
+
+/* PCではドロワー用ボタンと背景を非表示 */
+@media (min-width: 701px) {
+  .menu-toggle,
+  .drawer-backdrop {
+    display: none;
+  }
+
+  .drawer-title {
+    display: none;
+  }
+}
