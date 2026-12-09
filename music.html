@@ -8,6 +8,73 @@
   <meta name="description" content="EMOTiONのオリジナル楽曲とミュージックビデオ">
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link rel="stylesheet" href="style.css">
+  <style>
+  /* MUSIC画像拡大表示 */
+  .music-art img,
+  .discography-item img {
+    cursor: zoom-in;
+  }
+
+  #emotion-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(0, 0, 0, 0.92);
+    backdrop-filter: blur(8px);
+  }
+
+  #emotion-lightbox.active {
+    display: flex;
+  }
+
+  #emotion-lightbox img {
+    display: block;
+    max-width: 90vw;
+    max-height: 85vh;
+    object-fit: contain;
+    border: 1px solid rgba(0, 229, 255, 0.45);
+    box-shadow: 0 0 35px rgba(0, 229, 255, 0.2);
+    border-radius: 8px;
+    cursor: zoom-out;
+  }
+
+  #emotion-lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 28px;
+    border: none;
+    background: transparent;
+    color: #fff;
+    font-size: 42px;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  #emotion-lightbox-close:hover {
+    color: #00e5ff;
+  }
+
+  @media (max-width: 600px) {
+    #emotion-lightbox {
+      padding: 12px;
+    }
+
+    #emotion-lightbox img {
+      max-width: 96vw;
+      max-height: 80vh;
+    }
+
+    #emotion-lightbox-close {
+      top: 12px;
+      right: 16px;
+      font-size: 36px;
+    }
+  }
+</style>
 </head>
 <body>
 
@@ -199,6 +266,65 @@
 <footer>
   © 2026 EMOTiON OFFICIAL
 </footer>
+<div id="emotion-lightbox" aria-hidden="true">
+  <button id="emotion-lightbox-close" aria-label="閉じる">&times;</button>
+  <img src="" alt="">
+</div>
 
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const lightbox = document.getElementById("emotion-lightbox");
+    const lightboxImage = lightbox.querySelector("img");
+    const closeButton = document.getElementById("emotion-lightbox-close");
+
+    // MUSICページ内のジャケット画像を取得
+    const images = document.querySelectorAll(
+      ".music-art img, .discography-item img"
+    );
+
+    function openLightbox(image) {
+      lightboxImage.src = image.src;
+      lightboxImage.alt = image.alt || "拡大画像";
+
+      lightbox.classList.add("active");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("active");
+      lightbox.setAttribute("aria-hidden", "true");
+      lightboxImage.src = "";
+      document.body.style.overflow = "";
+    }
+
+    images.forEach((image) => {
+      image.addEventListener("click", (event) => {
+        // 親要素のYouTubeリンクなどへの移動を防ぐ
+        event.preventDefault();
+        event.stopPropagation();
+
+        openLightbox(image);
+      });
+    });
+
+    // ×ボタンで閉じる
+    closeButton.addEventListener("click", closeLightbox);
+
+    // 背景部分をクリックして閉じる
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
+    });
+
+    // Escキーで閉じる
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && lightbox.classList.contains("active")) {
+        closeLightbox();
+      }
+    });
+  });
+</script>
 </body>
 </html>
