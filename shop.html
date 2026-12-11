@@ -12,16 +12,31 @@
 <body>
 
   <header>
-    <a href="index.html" class="logo">EMOTiON</a>
-    <nav>
-      <a href="index.html">HOME</a>
-      <a href="about.html">ABOUT</a>
-      <a href="members.html">MEMBERS</a>
-      <a href="music.html">MUSIC</a>
-      <a href="contents.html">CONTENTS</a>
-      <a href="shop.html">SHOP</a>
-      <a href="contact.html">CONTACT</a>
-    </nav>
+  <a href="index.html" class="logo">EMOTiON</a>
+
+  <button
+    class="menu-toggle"
+    id="menuToggle"
+    aria-label="メニューを開く"
+    aria-expanded="false"
+    aria-controls="globalNav"
+  >
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav id="globalNav">
+    <div class="drawer-title">NAVIGATION</div>
+
+    <a href="index.html">01 / HOME</a>
+    <a href="about.html">02 / ABOUT</a>
+    <a href="members.html">03 / MEMBERS</a>
+    <a href="music.html">04 / MUSIC</a>
+    <a href="contents.html">05 / CONTENTS</a>
+    <a href="shop.html">06 / SHOP</a>
+    <a href="contact.html">07 / CONTACT</a>
+  </nav>
   </header>
 
   <section class="page-hero">
@@ -99,6 +114,7 @@
   <footer>
     <p>© 2026 EMOTiON. ALL RIGHTS RESERVED.</p>
   </footer>
+<script src="common.js"></script>
 
 </body>
 </html>
