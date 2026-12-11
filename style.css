@@ -2013,3 +2013,93 @@ footer {
     display: none;
   }
 }
+/* MUSIC SEARCH */
+.music-search {
+  max-width: 500px;
+  margin: 30px 0;
+}
+
+#music-search-input {
+  width: 100%;
+  padding: 15px 20px;
+  background: rgba(0, 229, 255, 0.05);
+  border: 1px solid rgba(0, 229, 255, 0.4);
+  border-radius: 6px;
+  color: #fff;
+  font-size: 15px;
+  outline: none;
+  transition: 0.3s;
+  box-sizing: border-box;
+}
+
+#music-search-input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+#music-search-input:focus {
+  border-color: #00e5ff;
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.35);
+  background: rgba(0, 229, 255, 0.08);
+}
+
+#music-search-button {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 14px 38px;
+
+  background: transparent;
+  color: #00eaff;
+
+  border: 1px solid #00eaff;
+  border-radius: 6px;
+
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 3px;
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  box-shadow: 0 0 8px rgba(0, 234, 255, 0.2);
+}
+
+/* マウスを乗せたとき */
+#music-search-button:hover {
+  background: #00eaff;
+  color: #0d1020;
+
+  box-shadow:
+    0 0 10px #00eaff,
+    0 0 25px rgba(0, 234, 255, 0.6);
+
+  transform: translateY(-2px);
+}
+
+/* クリックしたとき */
+#music-search-button:active {
+  transform: translateY(1px);
+}
+.music-search-area {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.music-search-area input {
+  flex: 1;
+  min-width: 0;
+}
+
+.music-search-area button {
+  margin-top: 0;
+  white-space: nowrap;
+}
+.no-results {
+  color: #b8b8ca;
+  font-size: 18px;
+  text-align: center;
+  padding: 50px 20px;
+  border: 1px solid rgba(150, 80, 220, 0.5);
+  background: rgba(30, 20, 45, 0.5);
+  border-radius: 6px;
+}

@@ -197,11 +197,17 @@
     <p>
       EMOTiONのリリース楽曲を紹介します。
     </p>
+<div class="music-search-area">
+  <input
+    type="text"
+    id="music-search-input"
+    placeholder="楽曲名を検索..."
+  >
+  <button id="music-search-button">SEARCH</button>
+</div>
 
 
-
-<div class="discography-list">
-
+<div class="discography-list" id="discography-list">
   <div class="discography-item">
     <img src="images/new-generation.png" alt="NEW GENERATION">
     <span>01</span>
@@ -276,8 +282,54 @@
     const lightbox = document.getElementById("emotion-lightbox");
     const lightboxImage = lightbox.querySelector("img");
     const closeButton = document.getElementById("emotion-lightbox-close");
+    const searchInput = document.getElementById("music-search-input");
+    const discographyList = document.getElementById("discography-list");
 
-    // MUSICページ内のジャケット画像を取得
+let songs = [];
+
+fetch("music-data.json")
+  .then((response) => response.json())
+  .then((data) => {
+    songs = data;
+    console.log("楽曲データを読み込みました", songs);
+  });
+document.getElementById("music-search-button").addEventListener("click", () => {
+  searchSongs();
+});
+
+function searchSongs() {
+  const keyword = searchInput.value.toLowerCase().trim();
+
+  const results = songs.filter((song) => {
+    const title = song.title.toLowerCase();
+    const keywords = (song.keywords || []).join(" ").toLowerCase();
+
+    return title.includes(keyword) || keywords.includes(keyword);
+  });
+if (results.length === 0) {
+  discographyList.innerHTML = `
+    <p class="no-results">
+      該当する楽曲がありません。
+    </p>
+  `;
+  return;
+}
+  const html = results.map((song) => {
+    return `
+      <a href="${song.url}" target="_blank" rel="noopener noreferrer" class="discography-item">
+        <img src="https://img.youtube.com/vi/${song.videoId}/hqdefault.jpg" alt="${song.title}">
+        <span>▶</span>
+        <div>
+          <h3>${song.title}</h3>
+          <p>EMOTiON ORIGINAL TRACK</p>
+        </div>
+        <span>WATCH ON YOUTUBE ↗</span>
+      </a>
+    `;
+  }).join("");
+
+  discographyList.innerHTML = html;
+}    // MUSICページ内のジャケット画像を取得
     const images = document.querySelectorAll(
       ".music-art img, .discography-item img"
     );
