@@ -2103,3 +2103,150 @@ footer {
   background: rgba(30, 20, 45, 0.5);
   border-radius: 6px;
 }
+
+/* =========================
+   ALL WORKS FLOATING BUTTON
+========================= */
+
+.works-floating-button {
+  position: fixed;
+  right: 30px;
+  bottom: 30px;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 16px 24px;
+
+  color: #00e5ff;
+  background: rgba(15, 20, 35, 0.92);
+
+  border: 1px solid #00e5ff;
+  border-radius: 6px;
+
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-decoration: none;
+
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
+
+  transition: 0.3s;
+}
+
+.works-floating-button:hover {
+  color: #ffffff;
+  background: rgba(0, 229, 255, 0.2);
+  box-shadow: 0 0 25px rgba(0, 229, 255, 0.6);
+  transform: translateY(-4px);
+}
+
+/* スマートフォン対応 */
+@media (max-width: 600px) {
+  .works-floating-button {
+    right: 15px;
+    bottom: 15px;
+    padding: 13px 18px;
+    font-size: 12px;
+  }
+}
+
+/* =========================
+   ALL WORKS GRID
+========================= */
+
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.work-card {
+  display: block;
+  overflow: hidden;
+  text-decoration: none;
+  color: #fff;
+  background: rgba(15, 20, 35, 0.8);
+  border: 1px solid rgba(0, 229, 255, 0.2);
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.work-card:hover {
+  transform: translateY(-6px);
+  border-color: #00e5ff;
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.2);
+}
+
+.work-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.work-info {
+  padding: 20px;
+}
+
+.work-info span {
+  color: #00e5ff;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.work-info h3 {
+  margin: 12px 0;
+  font-size: 18px;
+}
+
+.work-info p {
+  color: #aaa;
+  font-size: 12px;
+}
+
+/* タブレット */
+@media (max-width: 900px) {
+  .works-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* スマートフォン */
+@media (max-width: 600px) {
+  .works-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+/* ページネーション */
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 50px;
+}
+
+.pagination button {
+  width: 42px;
+  height: 42px;
+  color: #00e5ff;
+  background: transparent;
+  border: 1px solid rgba(0, 229, 255, 0.3);
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.pagination button:hover,
+.pagination button.active {
+  color: #101522;
+  background: #00e5ff;
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+}
