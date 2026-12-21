@@ -10,7 +10,23 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<!-- Opening Animation -->
+<div id="opening">
+  <div class="scanlines"></div>
+<div class="noise"></div>
+  <div class="opening-content">
+    <p id="openingStatus">INITIALIZING SYSTEM...</p>
 
+<h1 id="openingLogo" data-text="EMOTiON">
+  EMOTiON
+</h1>
+    <div class="loading-bar">
+      <div id="loadingProgress"></div>
+    </div>
+
+    <p id="openingMessage">PLEASE WAIT...</p>
+  </div>
+</div>
 <div class="welcome-screen" id="welcomeScreen">
 
   <img
@@ -25,8 +41,9 @@
 
     <p class="welcome-label">WELCOME TO OUR WORLD</p>
 
-    <h1>EMOTiON</h1>
-
+<h1 id="openingLogo" data-text="EMOTiON">
+  EMOTiON
+</h1>
     <div class="welcome-dialogue">
       <p><span>CoCo：</span>よぉ！待ってたぜ！</p>
       <p><span>KYOYA：</span>来てくれると信じてましたよ！</p>
@@ -286,18 +303,23 @@
   const enterButton = document.getElementById("enterButton");
   const welcomeScreen = document.getElementById("welcomeScreen");
 
-  enterButton.addEventListener("click", () => {
+enterButton.addEventListener("click", () => {
 
-    // HOMEページの一番上に移動
-    window.scrollTo(0, 0);
+  // HOMEページの一番上に移動
+  window.scrollTo(0, 0);
 
-    // Welcome画面を非表示にする
+  // デジタル崩壊開始
+  welcomeScreen.classList.add("digital-shutdown");
+
+  // アニメーション終了後に非表示
+  setTimeout(() => {
     welcomeScreen.classList.add("hide");
+  }, 800);
 
-  });
-
+});
 </script>
 <script src="common.js"></script>
+<script src="opening.js"></script>
 <div id="cursor-glow"></div>
 </body>
 </html>

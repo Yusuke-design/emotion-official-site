@@ -2296,3 +2296,252 @@ footer {
         display: none;
     }
 }
+/* Opening */
+#opening {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #050510;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #00eaff;
+  transition: opacity 1s ease, visibility 1s ease;
+}
+
+#opening.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.opening-content {
+  width: 80%;
+  max-width: 600px;
+  text-align: center;
+}
+
+#openingStatus,
+#openingMessage {
+  font-family: monospace;
+  letter-spacing: 3px;
+  font-size: 13px;
+}
+
+#openingLogo {
+  font-size: clamp(48px, 10vw, 90px);
+  font-weight: 900;
+  letter-spacing: 8px;
+  margin: 35px 0;
+  color: #00eaff;
+  text-shadow:
+    0 0 10px #00eaff,
+    0 0 30px #0077ff;
+  animation: glitch 0.15s infinite alternate;
+}
+
+.loading-bar {
+  width: 100%;
+  height: 3px;
+  background: #1a2540;
+  margin: 30px 0;
+}
+
+#loadingProgress {
+  width: 0%;
+  height: 100%;
+  background: #00eaff;
+  box-shadow: 0 0 15px #00eaff;
+}
+
+@keyframes glitch {
+  from {
+    transform: translateX(-1px);
+  }
+  to {
+    transform: translateX(1px);
+  }
+}
+#openingLogo {
+  position: relative;
+  font-size: clamp(48px, 10vw, 90px);
+  font-weight: 900;
+  letter-spacing: 8px;
+  color: #00eaff;
+  text-shadow: 0 0 10px #00eaff;
+  animation: mainGlitch 3s infinite;
+}
+
+/* RGB色ずれ */
+#openingLogo::before,
+#openingLogo::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+#openingLogo::before {
+  color: #ff0055;
+  animation: glitchRed 2s infinite;
+}
+
+#openingLogo::after {
+  color: #00ff99;
+  animation: glitchBlue 2s infinite;
+}
+
+/* メインロゴの歪み */
+@keyframes mainGlitch {
+  0%, 90%, 100% {
+    transform: translate(0);
+  }
+  92% {
+    transform: translate(-4px, 2px);
+  }
+  94% {
+    transform: translate(4px, -2px);
+  }
+  96% {
+    transform: translate(-2px, 0);
+  }
+}
+
+/* 赤色レイヤー */
+@keyframes glitchRed {
+  0%, 90%, 100% {
+    clip-path: inset(0 0 100% 0);
+    transform: translate(0);
+  }
+  92% {
+    clip-path: inset(20% 0 50% 0);
+    transform: translate(-6px);
+  }
+  94% {
+    clip-path: inset(60% 0 10% 0);
+    transform: translate(6px);
+  }
+}
+
+/* 緑色レイヤー */
+@keyframes glitchBlue {
+  0%, 90%, 100% {
+    clip-path: inset(100% 0 0 0);
+    transform: translate(0);
+  }
+  92% {
+    clip-path: inset(50% 0 20% 0);
+    transform: translate(6px);
+  }
+  95% {
+    clip-path: inset(10% 0 60% 0);
+    transform: translate(-6px);
+  }
+}
+/* =========================
+   SCANLINE EFFECT
+========================= */
+
+.scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0, 234, 255, 0.08) 4px
+  );
+
+  animation: scanMove 8s linear infinite;
+}
+
+@keyframes scanMove {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 0 100%;
+  }
+}
+
+
+/* =========================
+   DIGITAL NOISE EFFECT
+========================= */
+
+.noise {
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  z-index: 3;
+
+  opacity: 0.08;
+
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+
+  animation: noiseMove 0.2s steps(3) infinite;
+}
+
+@keyframes noiseMove {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  25% {
+    transform: translate(-2%, 1%);
+  }
+
+  50% {
+    transform: translate(1%, -2%);
+  }
+
+  75% {
+    transform: translate(2%, 2%);
+  }
+
+  100% {
+    transform: translate(-1%, -1%);
+  }
+}
+/* Digital Shutdown */
+
+#opening.digital-shutdown {
+  animation: digitalShutdown 0.8s steps(5) forwards;
+}
+
+@keyframes digitalShutdown {
+  0% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    filter: brightness(1);
+  }
+
+  20% {
+    clip-path: inset(10% 0 70% 0);
+    filter: brightness(3);
+  }
+
+  40% {
+    clip-path: inset(60% 0 20% 0);
+    transform: translateX(15px);
+  }
+
+  60% {
+    clip-path: inset(30% 0 50% 0);
+    filter: hue-rotate(90deg);
+  }
+
+  80% {
+    clip-path: inset(80% 0 5% 0);
+  }
+
+  100% {
+    opacity: 0;
+    clip-path: inset(50% 0 50% 0);
+  }
+}
