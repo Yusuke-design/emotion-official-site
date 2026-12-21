@@ -331,8 +331,20 @@ enterButton.addEventListener("click", () => {
   welcomeScreen.classList.add("digital-shutdown");
 
 });</script>
-<script src="common.js"></script>
-<script src="opening.js"></script>
 <div id="cursor-glow"></div>
+<!-- Page Transition Loading -->
+<div id="pageLoader" class="page-loader">
+  <div class="loader-content">
+    <p class="loader-status">SYSTEM LOADING...</p>
+    
+    <div class="loader-bar">
+      <div id="loaderProgress" class="loader-progress"></div>
+    </div>
+    
+    <p id="loaderPercent" class="loader-percent">0%</p>
+  </div>
+</div>
+<script src="opening.js"></script>
+<script src="common.js"></script>
 </body>
 </html>

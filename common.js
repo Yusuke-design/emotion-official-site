@@ -117,3 +117,48 @@
     animateGlow();
 
 })();
+const pageLoader = document.getElementById("pageLoader");
+const loaderProgress = document.getElementById("loaderProgress");
+const loaderPercent = document.getElementById("loaderPercent");
+
+const links = document.querySelectorAll(
+  'a[href$=".html"]'
+);
+
+links.forEach(link => {
+
+  link.addEventListener("click", event => {
+
+    const url = link.getAttribute("href");
+
+    // 新しいタブで開く場合などは除外
+    if (
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.altKey ||
+      link.target === "_blank"
+    ) return;
+
+    event.preventDefault();
+    pageLoader.classList.add("active");
+
+    let progress = 0;
+
+    const loading = setInterval(() => {
+
+      progress += 5;
+
+      loaderProgress.style.width = progress + "%";
+      loaderPercent.textContent = progress + "%";
+
+      if (progress >= 100) {
+        clearInterval(loading);
+        window.location.href = url;
+      }
+
+    }, 20);
+
+  });
+
+});
