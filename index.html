@@ -305,19 +305,32 @@
 
 enterButton.addEventListener("click", () => {
 
+  // 二重クリック防止
+  enterButton.disabled = true;
+
   // HOMEページの一番上に移動
   window.scrollTo(0, 0);
+
+  // アニメーション終了を検知
+  function finishShutdown(event) {
+
+    // デジタル崩壊のアニメーション以外は無視
+    if (event.target !== welcomeScreen) return;
+    if (event.animationName !== "digitalShutdown") return;
+
+    // イベント監視を解除
+    welcomeScreen.removeEventListener("animationend", finishShutdown);
+
+    // Welcome画面を非表示
+    welcomeScreen.classList.add("hide");
+  }
+
+  welcomeScreen.addEventListener("animationend", finishShutdown);
 
   // デジタル崩壊開始
   welcomeScreen.classList.add("digital-shutdown");
 
-  // アニメーション終了後に非表示
-  setTimeout(() => {
-    welcomeScreen.classList.add("hide");
-  }, 800);
-
-});
-</script>
+});</script>
 <script src="common.js"></script>
 <script src="opening.js"></script>
 <div id="cursor-glow"></div>
