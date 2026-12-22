@@ -101,10 +101,65 @@
   </div>
 
 </div>
+
   </section>
 
+  <!-- CHARACTER TALK -->
+  <section class="character-talk" id="characterTalk">
+
+    <div class="section-label">02 / CHARACTER TALK</div>
+    <h2>LET'S TALK!</h2>
+    <p>CoCoとKYOYAの日常会話を楽しもう。</p>
+
+    <div class="talk-container">
+
+      <!-- CoCo -->
+      <div class="talk-character" id="cocoCharacter">
+        <img src="images/coco.png" alt="CoCo">
+        <h3>CoCo</h3>
+        <span>FREE SPIRIT</span>
+      </div>
+
+      <!-- 会話エリア -->
+      <div class="talk-center">
+
+        <div class="talk-status" id="talkStatus">
+          SYSTEM STANDBY...
+        </div>
+
+        <div class="talk-bubble">
+          <p id="talkSpeaker">SYSTEM</p>
+          <p id="talkText">
+            2人と会話してみましょう！
+          </p>
+        </div>
+
+        <div class="talk-controls">
+          <button id="startTalk" class="talk-button">
+            会話を開始する
+          </button>
+
+          <button id="nextTalk" class="talk-button" disabled>
+            次の会話へ →
+          </button>
+        </div>
+
+      </div>
+
+      <!-- KYOYA -->
+      <div class="talk-character" id="kyoyaCharacter">
+        <img src="images/kyoya.png" alt="KYOYA">
+        <h3>KYOYA</h3>
+        <span>THE STRATEGIST</span>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- MORE ABOUT MEMBERS -->
   <section class="section music">
-    <div class="section-label">02 / THEIR WORLD</div>
+    <div class="section-label">03 / THEIR WORLD</div>
     <h2>MORE ABOUT MEMBERS</h2>
     <p>
       メンバーの個性や日常、活動の裏側も動画で発信しています。
@@ -192,6 +247,7 @@ buttons.forEach((button) => {
     <p id="loaderPercent" class="loader-percent">0%</p>
   </div>
 </div>
-<script src="common.js"></script>
+<script src="js/common.js"></script>
+<script src="js/character-talk.js" defer></script>
 </body>
 </html>
