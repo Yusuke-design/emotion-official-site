@@ -77,7 +77,7 @@ const conversations = [
     },
     {
       speaker: "CoCo",
-      text: "なるほど！じゃあ私も今日から頑張る！"
+      text: "なるほど！じゃあ俺も今日から頑張る！"
     },
     {
       speaker: "KYOYA",
