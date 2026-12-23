@@ -137,6 +137,22 @@
       </p>
     </section>
 
+    <section class="section daily-quote" id="daily-quote" aria-labelledby="daily-quote-title">
+      <div class="section-label">A MESSAGE FROM EMOTiON</div>
+      <h2 id="daily-quote-title">今日のひとこと</h2>
+      <p class="daily-quote-intro">CoCoとKYOYAから、今日を彩るメッセージ。</p>
+
+      <div class="daily-quote-panel" aria-live="polite" aria-atomic="true">
+        <p class="daily-quote-kicker">DAILY TRANSMISSION</p>
+        <p class="daily-quote-character" id="dailyQuoteCharacter">CoCo</p>
+        <p class="daily-quote-message" id="dailyQuoteMessage">小さな一歩だって、未来を変えるスタートだ！</p>
+      </div>
+
+      <button class="daily-quote-button" id="dailyQuoteButton" type="button">
+        別の言葉を見る <span aria-hidden="true">↻</span>
+      </button>
+    </section>
+
 
 <section class="section members" id="members">
   <div class="section-label">02 / MEMBERS</div>
@@ -346,5 +362,6 @@ enterButton.addEventListener("click", () => {
 </div>
 <script src="js/opening.js"></script>
 <script src="js/common.js"></script>
+<script src="js/todays-quote.js"></script>
 </body>
 </html>
