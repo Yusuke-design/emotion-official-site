@@ -14,6 +14,28 @@
     { id: "dreamer", name: "感性のドリームメイカー", subtitle: "CREATIVE WAVE", image: "images/coco.png", description: "豊かな感性で、何気ない日常から物語を見つけるあなた。独自の視点で世界に彩りを添えます。", coco: "そのアイデア、聞かせて！きっと世界が広がるね！", kyoya: "あなたの感性は、まだない景色を描く力になります。" },
     { id: "heart", name: "共感のハートコネクター", subtitle: "EMPATHY LINK", image: "images/kyoya.png", description: "人の気持ちに自然と寄り添えるあなた。あたたかなつながりを育てる、かけがえのない存在です。", coco: "あなたがいると、みんな自然と笑顔になれるんだ！", kyoya: "人の声に耳を傾ける優しさは、確かな強さです。" }
   ];
+  const recommendations = {
+    coco: [
+      { title: "TAKE IT EASY!", category: "UPTEMPO TRACK", image: "images/take-it-easy.png", href: "https://youtu.be/cZLpq8C_p0k", reason: "軽やかなビートに乗って、あなたの行動力をさらに加速。" },
+      { title: "EMOTiON SHORTS", category: "SHORT VIDEOS", image: "images/coco.png", href: "https://www.youtube.com/@EMOTiON-l2i-q7l/shorts", reason: "CoCoたちのショート動画で、次のひらめきを見つけよう。" },
+      { title: "CoCo PROFILE", category: "CHARACTER", image: "images/coco.png", href: "members.html", reason: "自由で明るいCoCoのプロフィールをチェック。" }
+    ],
+    kyoya: [
+      { title: "DreamCityTokyo", category: "EMOTiON MUSIC", image: "images/dream-city-tokyo.png", href: "https://youtu.be/eaqEDLteQhg", reason: "都会の景色を描く楽曲を、落ち着いて味わってみて。" },
+      { title: "EMOTiON NOTE", category: "COLUMN", image: "images/kyoya.png", href: "https://note.com/ready_phlox6732", reason: "制作の考えや背景に触れて、好奇心を深められます。" },
+      { title: "KYOYA PROFILE", category: "CHARACTER", image: "images/kyoya.png", href: "members.html", reason: "誠実で探究心のあるKYOYAの魅力をチェック。" }
+    ],
+    dreamer: [
+      { title: "NEW GENERATION", category: "MUSIC VIDEO", image: "images/new-generation.png", href: "https://youtu.be/NwIukADI6XM", reason: "音と映像が描くEMOTiONの世界に浸ってみて。" },
+      { title: "VISUAL GALLERY", category: "ARTWORKS", image: "images/dream-city-tokyo.png", href: "contents.html", reason: "楽曲アートやキャラクターのビジュアルを楽しめます。" },
+      { title: "ORIGINAL WALLPAPER", category: "DIGITAL ITEM", image: "images/welcome.png", href: "https://suzuri.jp/mafuyu91228496/digital_products/168397", reason: "お気に入りのビジュアルを、日常の画面にも。" }
+    ],
+    heart: [
+      { title: "EMOTiON SHORTS", category: "SHORT VIDEOS", image: "images/kyoya.png", href: "https://www.youtube.com/@EMOTiON-l2i-q7l/shorts", reason: "短い動画から、心に残るひとことや表情を見つけよう。" },
+      { title: "EMOTiON NOTE", category: "COLUMN", image: "images/coco.png", href: "https://note.com/ready_phlox6732", reason: "作り手の想いや言葉に触れたいあなたにおすすめ。" },
+      { title: "TAKE IT EASY!", category: "EMOTiON MUSIC", image: "images/take-it-easy.png", href: "https://youtu.be/cZLpq8C_p0k", reason: "肩の力を抜いて、音楽と一緒にひと休み。" }
+    ]
+  };
   const card = document.getElementById("diagnosis-card");
   const result = document.getElementById("diagnosis-result");
   const fill = document.getElementById("diagnosis-progress-fill");
@@ -49,7 +71,8 @@
     const winner = scores.indexOf(max);
     const type = types[winner];
     card.hidden = true;
-    result.innerHTML = `<p class="diagnosis-result-kicker">SCAN COMPLETE / ${type.subtitle}</p><div class="diagnosis-result-main"><div class="diagnosis-result-portrait ${type.id}"><img src="${type.image}" alt="${type.name}タイプのキャラクター"></div><div><p class="diagnosis-result-label">あなたの診断結果</p><h3>${type.name}</h3><p class="diagnosis-result-description">${type.description}</p></div></div><div class="diagnosis-comments"><article><p>CoCo <span>MESSAGE</span></p><blockquote>${type.coco}</blockquote></article><article><p>KYOYA <span>MESSAGE</span></p><blockquote>${type.kyoya}</blockquote></article></div><div class="diagnosis-actions"><button class="diagnosis-action primary" id="diagnosis-retry" type="button">もう一度診断する <span aria-hidden="true">↻</span></button><button class="diagnosis-action" id="diagnosis-share" type="button">結果をシェア <span aria-hidden="true">↗</span></button></div><p class="diagnosis-share-status" id="diagnosis-share-status" aria-live="polite"></p>`;
+    const cards = recommendations[type.id].map(item => `<a class="diagnosis-recommendation-card" href="${item.href}" target="${item.href.startsWith("http") ? "_blank" : "_self"}" ${item.href.startsWith("http") ? 'rel="noopener noreferrer"' : ""}><div class="diagnosis-recommendation-image"><img src="${item.image}" alt="" loading="lazy"><span>${item.category}</span></div><div class="diagnosis-recommendation-copy"><h4>${item.title}<span aria-hidden="true">↗</span></h4><p>${item.reason}</p></div></a>`).join("");
+    result.innerHTML = `<p class="diagnosis-result-kicker">SCAN COMPLETE / ${type.subtitle}</p><div class="diagnosis-result-main"><div class="diagnosis-result-portrait ${type.id}"><img src="${type.image}" alt="${type.name}タイプのキャラクター"></div><div><p class="diagnosis-result-label">あなたの診断結果</p><h3>${type.name}</h3><p class="diagnosis-result-description">${type.description}</p></div></div><div class="diagnosis-comments"><article><p>CoCo <span>MESSAGE</span></p><blockquote>${type.coco}</blockquote></article><article><p>KYOYA <span>MESSAGE</span></p><blockquote>${type.kyoya}</blockquote></article></div><section class="diagnosis-recommendations" aria-labelledby="diagnosis-recommendations-title"><p class="diagnosis-recommendations-kicker">CONTENT PICKUP / ${type.subtitle}</p><h3 id="diagnosis-recommendations-title">あなたへのおすすめ</h3><p class="diagnosis-recommendations-intro">${type.name}タイプのあなたにおすすめしたい、EMOTiONのコンテンツ。</p><div class="diagnosis-recommendation-grid">${cards}</div></section><div class="diagnosis-actions"><button class="diagnosis-action primary" id="diagnosis-retry" type="button">もう一度診断する <span aria-hidden="true">↻</span></button><button class="diagnosis-action" id="diagnosis-share" type="button">結果をシェア <span aria-hidden="true">↗</span></button></div><p class="diagnosis-share-status" id="diagnosis-share-status" aria-live="polite"></p>`;
     result.hidden = false;
     document.getElementById("diagnosis-retry").addEventListener("click", () => { current = 0; scores = [0, 0, 0, 0]; showQuestion(); document.getElementById("diagnosis-app").scrollIntoView({ behavior: "smooth" }); });
     document.getElementById("diagnosis-share").addEventListener("click", async () => {
