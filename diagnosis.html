@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EMOTiON性格診断 | EMOTiON OFFICIAL</title>
+  <meta name="description" content="7つの質問であなたのEMOTiONキャラクタータイプを診断。">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a href="index.html" class="logo">EMOTiON</a>
+  <button class="menu-toggle" id="menuToggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="globalNav"><span></span><span></span><span></span></button>
+  <nav id="globalNav">
+    <div class="drawer-title">NAVIGATION</div>
+    <a href="index.html">01 / HOME</a><a href="about.html">02 / ABOUT</a><a href="members.html">03 / MEMBERS</a><a href="music.html">04 / MUSIC</a><a href="contents.html">05 / CONTENTS</a><a href="diagnosis.html" aria-current="page">06 / PERSONALITY</a><a href="shop.html">07 / SHOP</a><a href="contact.html">08 / CONTACT</a>
+  </nav>
+</header>
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<main class="diagnosis-page">
+  <section class="diagnosis-hero"><p class="diagnosis-eyebrow">EMOTiON CHARACTER ANALYSIS / 01</p><h1 data-text="PERSONALITY">PERSONALITY<br><span>DIAGNOSIS</span></h1><p>7つの質問から、あなたの中にいるEMOTiONキャラクターを解析。</p><a href="#diagnosis-app" class="diagnosis-start-link">診断をスタート <span aria-hidden="true">↓</span></a></section>
+  <section class="diagnosis-shell" id="diagnosis-app" aria-labelledby="diagnosis-title">
+    <div class="diagnosis-heading"><p class="section-label">PERSONALITY SCAN / 7 QUESTIONS</p><h2 id="diagnosis-title">あなたの感情回路をチェック</h2></div>
+    <div class="diagnosis-progress" aria-label="診断の進捗"><div class="diagnosis-progress-meta"><span id="diagnosis-step">QUESTION 01 / 07</span><span id="diagnosis-percent">0%</span></div><div class="diagnosis-progress-track"><span id="diagnosis-progress-fill"></span></div></div>
+    <div class="diagnosis-card" id="diagnosis-card" aria-live="polite"></div>
+    <div class="diagnosis-result" id="diagnosis-result" hidden aria-live="polite"></div>
+    <p class="diagnosis-note">回答内容は保存されません。直感で選んでみてください。</p>
+  </section>
+</main>
+<footer><p>© 2026 EMOTiON. ALL RIGHTS RESERVED.</p></footer>
+<div id="pageLoader" class="page-loader"><div class="loader-content"><p class="loader-status">SYSTEM LOADING...</p><div class="loader-bar"><div id="loaderProgress" class="loader-progress"></div></div><p id="loaderPercent" class="loader-percent">0%</p></div></div>
+<script src="js/common.js"></script><script src="js/personality-diagnosis.js"></script>
+</body>
+</html>
