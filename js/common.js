@@ -157,7 +157,7 @@ links.forEach(link => {
         window.location.href = url;
       }
 
-    }, 20);
+    }, 10);
 
   });
 
