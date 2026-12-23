@@ -102,6 +102,50 @@
 
 </div>
 
+<section class="rpg-status" aria-labelledby="status-title">
+  <div class="rpg-status-heading">
+    <div>
+      <p class="rpg-status-kicker">CHARACTER DATABASE / 01</p>
+      <h2 id="status-title">CHARACTER STATUS</h2>
+    </div>
+    <span class="rpg-status-tag">GAME DATA / 仮設定</span>
+  </div>
+
+  <div class="rpg-status-switch" role="group" aria-label="ステータス表示キャラクター">
+    <button class="rpg-status-tab" type="button" data-member="kyoya" aria-pressed="true">KYOYA</button>
+    <button class="rpg-status-tab" type="button" data-member="coco" aria-pressed="false">CoCo</button>
+  </div>
+
+  <div class="rpg-status-layout">
+    <div class="rpg-status-identity">
+      <div class="rpg-status-portrait">
+        <img id="status-image" src="images/kyoya.png" alt="KYOYA">
+        <span class="rpg-status-level">EMOTiON MEMBER</span>
+      </div>
+      <h3 id="status-name">KYOYA</h3>
+      <p class="rpg-status-role" id="status-role">正統派担当</p>
+      <p class="rpg-status-bio" id="status-description">Kから始まる有名私立大学の文系学部出身。真面目・堅実・誠実をモットーとする人物。冷静な視点と探究心を持ち、EMOTiONの世界を支える。</p>
+    </div>
+
+    <div class="rpg-status-details">
+      <div class="rpg-profile-facts">
+        <div><span>AGE / 年齢</span><strong id="status-age">非公開</strong></div>
+        <div><span>HOBBY / 趣味</span><strong id="status-hobby">筋トレ・読書</strong></div>
+        <div><span>PERSONALITY / 性格</span><strong id="status-personality">真面目・堅実・誠実</strong></div>
+      </div>
+
+      <div class="rpg-stats" aria-label="ゲーム用ステータス">
+        <div class="rpg-stat" data-stat="str"><div class="rpg-stat-label"><span>STR <small>筋力</small></span><strong>—</strong></div><div class="rpg-stat-track" role="meter" aria-label="STR 筋力" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div></div>
+        <div class="rpg-stat" data-stat="int"><div class="rpg-stat-label"><span>INT <small>知力</small></span><strong>—</strong></div><div class="rpg-stat-track" role="meter" aria-label="INT 知力" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div></div>
+        <div class="rpg-stat" data-stat="cre"><div class="rpg-stat-label"><span>CRE <small>創造性</small></span><strong>—</strong></div><div class="rpg-stat-track" role="meter" aria-label="CRE 創造性" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div></div>
+        <div class="rpg-stat" data-stat="spd"><div class="rpg-stat-label"><span>SPD <small>素早さ</small></span><strong>—</strong></div><div class="rpg-stat-track" role="meter" aria-label="SPD 素早さ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div></div>
+        <div class="rpg-stat" data-stat="men"><div class="rpg-stat-label"><span>MEN <small>精神力</small></span><strong>—</strong></div><div class="rpg-stat-track" role="meter" aria-label="MEN 精神力" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div></div>
+        <div class="rpg-stat" data-stat="cha"><div class="rpg-stat-label"><span>CHA <small>魅力</small></span><strong>—</strong></div><div class="rpg-stat-track" role="meter" aria-label="CHA 魅力" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
   </section>
 
   <!-- CHARACTER TALK -->
@@ -174,66 +218,6 @@
 <footer>
   © 2026 EMOTiON OFFICIAL
 </footer>
-<script>
-
-const members = {
-
-  kyoya: {
-    name: "KYOYA",
-    image: "images/kyoya.png",
-    description: "Kから始まる有名私立大学の文系学部出身。真面目・堅実・誠実をモットーとする人物。冷静な視点と探究心を持ち、EMOTiONの世界を支える。",
-    role: "正統派担当",
-    personality: "真面目・堅実・誠実",
-    hobby: "筋トレ・読書"
-  },
-
-  coco: {
-    name: "CoCo",
-    image: "images/coco.png",
-    description: "元は池袋や歌舞伎町でメンコンやっていた。明るく自由奔放な盛り上げ担当。人を楽しませることが大好き。音楽や企画を通して、みんなに笑顔を届ける。",
-    role: "盛り上げ担当",
-    personality: "明るい・自由奔放",
-    hobby: "ゲーム・コスプレ・酒"
-  }
-
-};
-
-const memberImage = document.getElementById("member-image");
-const memberName = document.getElementById("member-name");
-const memberDescription = document.getElementById("member-description");
-const memberDetails = document.getElementById("member-details");
-
-const buttons = document.querySelectorAll(".member-tab");
-
-buttons.forEach((button) => {
-
-  button.addEventListener("click", () => {
-
-    const selectedMember = button.dataset.member;
-    const profile = members[selectedMember];
-
-    memberImage.src = profile.image;
-    memberImage.alt = profile.name;
-    memberName.textContent = profile.name;
-    memberDescription.textContent = profile.description;
-
-    memberDetails.innerHTML = `
-      <p><span>ROLE</span> ${profile.role}</p>
-      <p><span>PERSONALITY</span> ${profile.personality}</p>
-      <p><span>HOBBY</span> ${profile.hobby}</p>
-    `;
-
-    buttons.forEach((btn) => {
-      btn.classList.remove("active");
-    });
-
-    button.classList.add("active");
-
-  });
-
-});
-
-</script>
 <div id="cursor-glow"></div>
 <!-- Page Transition Loading -->
 <div id="pageLoader" class="page-loader">
@@ -248,6 +232,7 @@ buttons.forEach((button) => {
   </div>
 </div>
 <script src="js/common.js"></script>
+<script src="js/member-status.js"></script>
 <script src="js/character-talk.js" defer></script>
 </body>
 </html>
