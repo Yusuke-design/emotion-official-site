@@ -353,56 +353,6 @@ nav a:hover {
     #080812;
 }
 
-.member-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 30px;
-  margin-top: 45px;
-}
-
-.member-card {
-  min-height: 280px;
-  padding: 40px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(145deg, #19132b, #10101d);
-  border: 1px solid rgba(168,85,247,.35);
-  transition: .4s;
-}
-
-.member-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(168,85,247,.16), transparent 60%);
-  pointer-events: none;
-}
-
-.member-card:hover {
-  transform: translateY(-8px);
-  border-color: var(--cyan);
-  box-shadow: 0 15px 40px rgba(0,229,255,.12);
-}
-
-.member-card h3 {
-  position: relative;
-  font-family: 'Orbitron', sans-serif;
-  font-size: 32px;
-  letter-spacing: 3px;
-}
-
-.member-card p {
-  position: relative;
-  color: var(--cyan);
-  font-family: 'Orbitron', sans-serif;
-  font-size: 10px;
-  letter-spacing: 3px;
-  margin-top: 10px;
-}
-
 /* =================================
    MUSIC
 ================================= */
@@ -453,11 +403,6 @@ footer {
   }
 }
 
-@keyframes welcomeFade {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
 @keyframes screenExit {
   to {
     opacity: 0;
@@ -502,15 +447,6 @@ footer {
     padding: 80px 7%;
   }
 
-  .member-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .member-card {
-    min-height: 220px;
-    padding: 30px;
-  }
-
   .welcome-image {
     object-fit: contain;
     object-position: center center;
@@ -547,22 +483,6 @@ footer {
   border: 1px solid rgba(168,85,247,.35);
 }
 
-.music-art-placeholder {
-  min-height: 300px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background:
-    radial-gradient(circle, rgba(168,85,247,.4), transparent 60%),
-    linear-gradient(135deg, #21133c, #080812);
-  color: var(--cyan);
-  font-family: 'Orbitron', sans-serif;
-  font-size: 12px;
-  letter-spacing: 3px;
-  text-align: center;
-  padding: 20px;
-}
-
 .music-info {
   padding: 40px;
   display: flex;
@@ -579,15 +499,6 @@ footer {
 .music-info > p:not(.section-label) {
   color: var(--muted);
   font-size: 13px;
-}
-
-.coming-soon {
-  display: inline-block;
-  margin-top: 20px;
-  color: var(--cyan);
-  font-family: 'Orbitron', sans-serif;
-  font-size: 10px;
-  letter-spacing: 3px;
 }
 
 .video-placeholder {
@@ -660,10 +571,6 @@ footer {
 @media (max-width: 700px) {
   .music-feature-card {
     grid-template-columns: 1fr;
-  }
-
-  .music-art-placeholder {
-    min-height: 220px;
   }
 
   .music-info {
@@ -852,34 +759,6 @@ footer {
 .contact-message p:last-child {
   color: var(--muted);
   line-height: 1.8;
-}
-
-/* GOOGLE FORM */
-
-.google-form-container {
-  width: 100%;
-  max-width: 800px;
-  margin: 40px auto;
-  background: #ffffff;
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-.google-form-container iframe {
-  display: block;
-  width: 100%;
-  min-height: 1100px;
-  border: none;
-}
-
-@media (max-width: 600px) {
-  .google-form-container {
-    margin: 25px auto;
-  }
-
-  .google-form-container iframe {
-    min-height: 1250px;
-  }
 }
 
 /* HOME MAIN VISUAL */
@@ -1707,79 +1586,6 @@ a.archive-card:hover {
   object-position: center bottom;
   display: block;
   margin-bottom: 20px;
-}
-
-/* =================================
-   MEMBERS：キャラクター演出
-================================= */
-
-/* カード共通 */
-.member-card {
-  position: relative;
-  transition: transform 0.35s ease,
-              box-shadow 0.35s ease,
-              border-color 0.35s ease;
-}
-
-/* KYOYA：レッドネオン */
-.member-card:nth-child(1) {
-  border-color: rgba(255, 55, 75, 0.5);
-}
-
-.member-card:nth-child(1) .member-image {
-  transform: scale(1.12);
-  filter: drop-shadow(0 0 12px rgba(255, 55, 75, 0.35));
-  transition: transform 0.4s ease, filter 0.4s ease;
-}
-
-/* CoCo：パープルネオン */
-.member-card:nth-child(2) {
-  border-color: rgba(190, 70, 255, 0.6);
-}
-
-.member-card:nth-child(2) .member-image {
-  transform: scale(1.12);
-  filter: drop-shadow(0 0 14px rgba(190, 70, 255, 0.4));
-  transition: transform 0.4s ease, filter 0.4s ease;
-}
-
-/* マウスを乗せたとき */
-.member-card:nth-child(1):hover {
-  transform: translateY(-8px);
-  border-color: #ff465e;
-  box-shadow: 0 0 25px rgba(255, 55, 75, 0.3);
-}
-
-.member-card:nth-child(2):hover {
-  transform: translateY(-8px);
-  border-color: #c45bff;
-  box-shadow: 0 0 25px rgba(190, 70, 255, 0.35);
-}
-
-/* ホバー時にキャラクターを少し拡大 */
-.member-card:hover .member-image {
-  transform: scale(1.17);
-}
-
-/* スマートフォンでは拡大を控えめに */
-@media (max-width: 768px) {
-  .member-card:nth-child(1) .member-image,
-  .member-card:nth-child(2) .member-image {
-    transform: scale(1.05);
-  }
-
-  .member-card:hover .member-image {
-    transform: scale(1.08);
-  }
-}
-/* KYOYAの画像を少し大きく */
-.member-card:nth-child(1) .member-image {
-  transform: scale(1.22);
-}
-
-/* KYOYAにマウスを乗せたとき */
-.member-card:nth-child(1):hover .member-image {
-  transform: scale(1.27);
 }
 
 /* =================================
