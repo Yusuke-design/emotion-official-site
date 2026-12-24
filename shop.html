@@ -1,131 +1,218 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SHOP | EMOTiON</title>
+  <meta name="description" content="CoCoとKYOYAの個性が詰まったEMOTiON公式グッズ。お気に入りのキャラクターと、いつもの日常を。">
+  <title>OFFICIAL STORE | EMOTiON</title>
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/shop.css">
 </head>
-
-<body>
-
+<body class="shop-page">
   <header>
-  <a href="index.html" class="logo">EMOTiON</a>
-
-  <button
-    class="menu-toggle"
-    id="menuToggle"
-    aria-label="メニューを開く"
-    aria-expanded="false"
-    aria-controls="globalNav"
-  >
-    <span></span>
-    <span></span>
-    <span></span>
-  </button>
-
-  <nav id="globalNav">
-    <div class="drawer-title">NAVIGATION</div>
-
-    <a href="index.html">01 / HOME</a>
-    <a href="about.html">02 / ABOUT</a>
-    <a href="members.html">03 / MEMBERS</a>
-    <a href="music.html">04 / MUSIC</a>
-    <a href="contents.html">05 / CONTENTS</a>
-    <a href="diagnosis.html">06 / PERSONALITY DIAGNOSIS</a>
-    <a href="shop.html">07 / SHOP</a>
-    <a href="contact.html">08 / CONTACT</a>
-  </nav>
+    <a href="index.html" class="logo">EMOTiON</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="globalNav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="globalNav">
+      <div class="drawer-title">NAVIGATION</div>
+      <a href="index.html">01 / HOME</a>
+      <a href="about.html">02 / ABOUT</a>
+      <a href="members.html">03 / MEMBERS</a>
+      <a href="music.html">04 / MUSIC</a>
+      <a href="contents.html">05 / CONTENTS</a>
+      <a href="diagnosis.html">06 / PERSONALITY DIAGNOSIS</a>
+      <a href="shop.html" aria-current="page">07 / SHOP</a>
+      <a href="contact.html">08 / CONTACT</a>
+    </nav>
   </header>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
 
-  <section class="page-hero">
-    <p class="section-label">06 / OFFICIAL STORE</p>
-    <h1>SHOP</h1>
-    <p>EMOTiONの世界を、あなたの日常に。</p>
-  </section>
-
-  <section class="section">
-    <div class="section-label">01 / DIGITAL ITEMS</div>
-    <h2>DIGITAL COLLECTION</h2>
-    <p>EMOTiONオリジナルのデジタルコンテンツ。</p>
-
-    <div class="shop-grid">
-
-      <div class="shop-card">
-        <div class="shop-placeholder">WALLPAPER</div>
-        <h3>ORIGINAL WALLPAPER</h3>
-        <p>CoCoやKYOYAのオリジナルスマホ壁紙。</p>
-        <span class="shop-price">FREE / PAID</span>
-        <a href="https://suzuri.jp/mafuyu91228496/digital_products/168397" target="_blank" rel="noopener noreferrer" class="streaming-button">VIEW ITEM ↗</a>
+  <main>
+    <section class="shop-hero" aria-labelledby="shop-title">
+      <div class="shop-hero-copy">
+        <p class="section-label">06 / OFFICIAL STORE</p>
+        <h1 id="shop-title">TAKE EMOTiON<br><span>HOME.</span></h1>
+        <p class="shop-hero-lead">EMOTiONの世界を、あなたの日常に。</p>
+        <p class="shop-hero-description">CoCoとKYOYAの個性が詰まったオリジナルグッズ。<br>お気に入りのキャラクターと、いつもの日常を。</p>
+        <a class="shop-hero-link" href="#collections">COLLECTIONS <span aria-hidden="true">↓</span></a>
       </div>
-
-      <div class="shop-card">
-        <div class="shop-placeholder">MANGA</div>
-        <h3>ORIGINAL MANGA</h3>
-        <p>EMOTiONの世界を描いたオリジナル漫画。</p>
-        <span class="shop-price">COMING SOON</span>
-        <a href="#" target="_blank" rel="noopener noreferrer" class="streaming-button">VIEW ITEM ↗</a>
+      <div class="shop-hero-art" aria-label="EMOTiONのキャラクター CoCo と KYOYA">
+        <div class="shop-hero-orbit" aria-hidden="true"></div>
+        <img class="shop-hero-character shop-hero-kyoya" src="images/kyoya.png" alt="KYOYA">
+        <img class="shop-hero-character shop-hero-coco" src="images/coco.png" alt="CoCo">
+        <span class="shop-hero-caption" aria-hidden="true">EMOTiON / EVERYDAY OBJECTS</span>
       </div>
+      <span class="shop-hero-index" aria-hidden="true">E / 07</span>
+    </section>
 
-      <div class="shop-card">
-        <div class="shop-placeholder">CALENDAR</div>
-        <h3>ORIGINAL CALENDAR</h3>
-        <p>キャラクターたちと過ごすオリジナルカレンダー。</p>
-        <span class="shop-price">COMING SOON</span>
-        <a href="#" target="_blank" rel="noopener noreferrer" class="streaming-button">VIEW ITEM ↗</a>
+    <section class="shop-intro" id="collections" aria-labelledby="collections-title">
+      <div>
+        <p class="section-label">01 / CHARACTER COLLECTIONS</p>
+        <h2 id="collections-title">FIND YOUR<br><span>FAVORITE.</span></h2>
       </div>
+      <p>キャラクターの個性を、暮らしの中に。<br>気になるアイテムから、SUZURIの商品ページをご覧ください。</p>
+    </section>
 
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section-label">02 / ORIGINAL GOODS</div>
-    <h2>EMOTiON GOODS</h2>
-    <p>EMOTiONのオリジナルグッズを手に入れよう。</p>
-
-    <div class="shop-grid">
-
-      <div class="shop-card">
-        <div class="shop-placeholder">T-SHIRT</div>
-        <h3>ORIGINAL T-SHIRT</h3>
-        <p>EMOTiONオリジナルデザインのTシャツ。</p>
-        <span class="shop-price">COMING SOON</span>
-        <a href="#" target="_blank" rel="noopener noreferrer" class="streaming-button">VIEW ITEM ↗</a>
+    <section class="shop-feature shop-feature-kyoya" aria-labelledby="kyoya-collection">
+      <div class="shop-feature-copy">
+        <p class="section-label">02 / KYOYA COLLECTION</p>
+        <h2 id="kyoya-collection">FOCUS ON<br><span>YOURSELF.</span></h2>
+        <p class="shop-feature-jp">読書の時間にも、<br>自分らしいこだわりを。</p>
+        <p class="shop-feature-description">KYOYAの「超集中」ブックカバー。お気に入りの本と過ごす時間に、静かな個性を添えます。</p>
+        <a class="shop-text-link" href="#kyoya-products">KYOYA ITEMS <span aria-hidden="true">↘</span></a>
       </div>
-
-      <div class="shop-card">
-        <div class="shop-placeholder">GOODS</div>
-        <h3>CHARACTER GOODS</h3>
-        <p>CoCo・KYOYAのオリジナルグッズ。</p>
-        <span class="shop-price">COMING SOON</span>
-        <a href="#" target="_blank" rel="noopener noreferrer" class="streaming-button">VIEW ITEM ↗</a>
+      <div class="shop-feature-visual">
+        <img src="images/kyoya.png" alt="オリジナルキャラクター KYOYA" loading="lazy">
+        <span class="shop-feature-stamp" aria-hidden="true">KYOYA<br>COLLECTION</span>
       </div>
+    </section>
 
-    </div>
-  </section>
+    <section class="shop-products" id="kyoya-products" aria-label="KYOYA コレクションの商品">
+      <article class="shop-product-card">
+        <div class="shop-product-visual has-product-photo">
+          <div class="shop-photo-crop"><img class="shop-product-photo" src="assets/shop/bookcover_canvas.png" alt="ミッドナイトブルーのキャンバスブックカバー。黒い面にKYOYAの超集中デザイン"></div>
+          <span class="shop-product-no">ITEM 01</span>
+          <span class="shop-product-mark" aria-hidden="true">KYOYA / READING</span>
+        </div>
+        <div class="shop-product-info">
+          <p class="shop-product-collection">KYOYA COLLECTION <span>READING</span></p>
+          <h3>KYOYAの「超集中」ブックカバー</h3>
+          <p class="shop-product-description">読書に集中したいひとときに。KYOYAのこだわりをキャンバスに。</p>
+          <p class="shop-product-spec">キャンバスブックカバー <span> / MIDNIGHT BLUE</span></p>
+          <a class="shop-buy-button" href="https://suzuri.jp/mafuyu91228496/21858205/tradeworks-canvas-book-cover-for-shop/free/midnightblue" target="_blank" rel="noopener noreferrer">SUZURIで購入する <span aria-hidden="true">↗</span></a>
+          <span class="shop-external-note">EXTERNAL STORE / SUZURI</span>
+        </div>
+      </article>
 
-  <section class="section shop-message">
-    <p class="section-label">03 / OUR CONCEPT</p>
-    <h2>TAKE EMOTiON HOME.</h2>
-    <p>作品を楽しむだけでなく、日常の中でもEMOTiONを感じてもらえるように。</p>
-  </section>
+      <article class="shop-product-card">
+        <div class="shop-product-visual has-product-photo">
+          <div class="shop-photo-crop"><img class="shop-product-photo" src="assets/shop/bookcover_leather.png" alt="ブラウンのレザーブックカバー。黒い面にKYOYAの超集中デザイン"></div>
+          <span class="shop-product-no">ITEM 02</span>
+          <span class="shop-product-mark" aria-hidden="true">KYOYA / READING</span>
+        </div>
+        <div class="shop-product-info">
+          <p class="shop-product-collection">KYOYA COLLECTION <span>READING</span></p>
+          <h3>KYOYAの「超集中」ブックカバー</h3>
+          <p class="shop-product-description">本を開くたびに手になじむ、ブラウンのレザーブックカバー。</p>
+          <p class="shop-product-spec">レザーブックカバー <span> / BROWN</span></p>
+          <a class="shop-buy-button" href="https://suzuri.jp/mafuyu91228496/21858205/tradeworks-leather-book-cover-for-shop/free/brown" target="_blank" rel="noopener noreferrer">SUZURIで購入する <span aria-hidden="true">↗</span></a>
+          <span class="shop-external-note">EXTERNAL STORE / SUZURI</span>
+        </div>
+      </article>
+    </section>
 
-  <footer>
-    <p>© 2026 EMOTiON. ALL RIGHTS RESERVED.</p>
-  </footer>
-    <!-- Page Transition Loading -->
+
+    <section class="shop-feature shop-feature-coco" aria-labelledby="coco-collection">
+      <div class="shop-feature-visual">
+        <img src="images/coco.png" alt="オリジナルキャラクター CoCo" loading="lazy">
+        <span class="shop-feature-stamp" aria-hidden="true">COCO<br>COLLECTION</span>
+      </div>
+      <div class="shop-feature-copy">
+        <p class="section-label">03 / COCO COLLECTION</p>
+        <h2 id="coco-collection">A LITTLE<br><span>PLAYFUL.</span></h2>
+        <p class="shop-feature-jp">毎日の一杯に、<br>ちょっとした遊び心を。</p>
+        <p class="shop-feature-description">CoCoの飲んべぇデザインをあしらったグラスとタンブラー。いつもの一杯を、少し楽しい時間に。</p>
+        <a class="shop-text-link" href="#coco-products">COCO ITEMS <span aria-hidden="true">↘</span></a>
+      </div>
+    </section>
+
+    <section class="shop-products" id="coco-products" aria-label="CoCo コレクションの商品">
+      <article class="shop-product-card">
+        <div class="shop-product-visual has-product-photo">
+          <div class="shop-photo-crop shop-photo-crop--drinkware"><img class="shop-product-photo" src="assets/shop/tumbler.png" alt="CoCoのイラストを印刷したサーモタンブラー"></div>
+          <span class="shop-product-no">ITEM 03</span>
+          <span class="shop-product-mark" aria-hidden="true">COCO / DRINKWARE</span>
+        </div>
+        <div class="shop-product-info">
+          <p class="shop-product-collection">COCO COLLECTION <span>DRINKWARE</span></p>
+          <h3>CoCoの飲んべぇグラス・タンブラー</h3>
+          <p class="shop-product-description">CoCoの遊び心を、冷たいドリンクにも温かい飲み物にも。</p>
+          <p class="shop-product-spec">サーモタンブラー 360ml <span> / WHITE</span></p>
+          <a class="shop-buy-button" href="https://suzuri.jp/mafuyu91228496/21857941/thermo-tumbler/360ml/white" target="_blank" rel="noopener noreferrer">SUZURIで購入する <span aria-hidden="true">↗</span></a>
+          <span class="shop-external-note">EXTERNAL STORE / SUZURI</span>
+        </div>
+      </article>
+
+      <article class="shop-product-card">
+        <div class="shop-product-visual has-product-photo">
+          <div class="shop-photo-crop shop-photo-crop--drinkware"><img class="shop-product-photo" src="assets/shop/glass.png" alt="CoCoのイラストを印刷した透明なロングサイズウォーターグラス"></div>
+          <span class="shop-product-no">ITEM 04</span>
+          <span class="shop-product-mark" aria-hidden="true">COCO / DRINKWARE</span>
+        </div>
+        <div class="shop-product-info">
+          <p class="shop-product-collection">COCO COLLECTION <span>DRINKWARE</span></p>
+          <h3>CoCoの飲んべぇグラス</h3>
+          <p class="shop-product-description">CoCoと過ごす、いつもの一杯。テーブルに置いておきたいロンググラス。</p>
+          <p class="shop-product-spec">ロングサイズウォーターグラス <span> / CLEAR</span></p>
+          <a class="shop-buy-button" href="https://suzuri.jp/mafuyu91228496/21857941/long-sized-water-glass/l/clear" target="_blank" rel="noopener noreferrer">SUZURIで購入する <span aria-hidden="true">↗</span></a>
+          <span class="shop-external-note">EXTERNAL STORE / SUZURI</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="shop-more section" aria-labelledby="shop-more-title">
+      <p class="section-label">04 / MORE FROM EMOTiON</p>
+      <h2 id="shop-more-title">MORE FROM EMOTiON.</h2>
+      <p class="shop-more-lead">販売中の商品と、これからのラインナップをご紹介します。</p>
+      <div class="shop-more-group">
+        <div class="shop-more-heading"><span>01</span><h3>AVAILABLE NOW</h3><p>販売中のアイテム</p></div>
+        <div class="shop-more-grid">
+          <article class="shop-more-card shop-available-card">
+            <span class="shop-more-type">2027 / DESK CALENDAR</span>
+            <div class="shop-available-photo"><img src="assets/shop/desk_calendar.png" alt="EMOTiONのキャラクターが表紙の2027年卓上カレンダー"></div>
+            <h4>EMOTiON 2027 DESK CALENDAR</h4>
+            <p>2027年版の卓上カレンダー。毎日のデスクにEMOTiONを。</p>
+            <p class="shop-available-spec">卓上カレンダー / WHITE</p>
+            <a href="https://suzuri.jp/mafuyu91228496/21468867/desk-calendar/2027/white" target="_blank" rel="noopener noreferrer">SUZURIで購入する <span aria-hidden="true">↗</span></a>
+            <span class="shop-external-note">EXTERNAL STORE / SUZURI</span>
+          </article>
+          <article class="shop-more-card shop-available-card">
+            <span class="shop-more-type">DIGITAL / FREE WALLPAPER</span>
+            <div class="shop-available-photo shop-available-photo-wallpaper"><img src="assets/shop/wallpaper_free.png" alt="ネオンの街を背景にしたCoCoとKYOYAのスマートフォン用壁紙"></div>
+            <h4>FREE ORIGINAL WALLPAPER</h4>
+            <p>CoCoとKYOYAのスマートフォン用オリジナル壁紙。無料でダウンロードできます。</p>
+            <p class="shop-available-spec">DIGITAL DOWNLOAD / FREE</p>
+            <a href="https://suzuri.jp/mafuyu91228496/digital_products/168397" target="_blank" rel="noopener noreferrer">SUZURIで見る <span aria-hidden="true">↗</span></a>
+            <span class="shop-external-note">EXTERNAL STORE / SUZURI</span>
+          </article>
+          <article class="shop-more-card shop-available-card">
+            <span class="shop-more-type">2027 / DIGITAL WALLPAPER CALENDAR</span>
+            <div class="shop-available-photo shop-available-photo-digital"><img src="assets/shop/calendar.png" alt="EMOTiONのキャラクターがデザインされた2027年1月のスマートフォン用壁紙カレンダー"></div>
+            <h4>2027 EMOTiON SMARTPHONE CALENDAR</h4>
+            <p>EMOTiONのキャラクターと過ごす、2027年のスマートフォン用壁紙カレンダー。</p>
+            <a href="https://suzuri.jp/mafuyu91228496/digital_products/168487" target="_blank" rel="noopener noreferrer">SUZURIで見る <span aria-hidden="true">↗</span></a>
+            <span class="shop-external-note">EXTERNAL STORE / SUZURI</span>
+          </article>
+        </div>
+      </div>
+      <div class="shop-more-group">
+        <div class="shop-more-heading"><span>02</span><h3>DIGITAL COLLECTION</h3><p>デジタルアイテム / COMING SOON</p></div>
+        <div class="shop-more-grid shop-more-grid-two">
+          <article class="shop-more-card is-coming-soon"><span class="shop-more-type">DIGITAL / COMING SOON</span><h4>ORIGINAL MANGA</h4><p>EMOTiONの世界を描いたオリジナル漫画。</p><span class="shop-coming-label">COMING SOON</span></article>
+          <article class="shop-more-card is-coming-soon"><span class="shop-more-type">DIGITAL / COMING SOON</span><h4>NEXT ORIGINAL CALENDAR</h4><p>次回のオリジナルカレンダーも準備中です。</p><span class="shop-coming-label">COMING SOON</span></article>
+        </div>
+      </div>
+      <div class="shop-more-group">
+        <div class="shop-more-heading"><span>03</span><h3>ORIGINAL GOODS</h3><p>オリジナルグッズ / COMING SOON</p></div>
+        <div class="shop-more-grid shop-more-grid-two">
+          <article class="shop-more-card is-coming-soon"><span class="shop-more-type">GOODS / COMING SOON</span><h4>ORIGINAL T-SHIRT</h4><p>EMOTiONオリジナルデザインのTシャツ。</p><span class="shop-coming-label">COMING SOON</span></article>
+          <article class="shop-more-card is-coming-soon"><span class="shop-more-type">GOODS / COMING SOON</span><h4>CHARACTER GOODS</h4><p>CoCo・KYOYAのオリジナルグッズ。</p><span class="shop-coming-label">COMING SOON</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="shop-message" aria-label="EMOTiON公式ストア">
+      <p class="section-label">05 / OUR CONCEPT</p>
+      <h2>TAKE EMOTiON HOME.</h2>
+      <p>作品を楽しむだけでなく、日常の中でもEMOTiONを感じてもらえるように。</p>
+    </section>
+  </main>
+
+  <footer><p>© 2026 EMOTiON. ALL RIGHTS RESERVED.</p></footer>
   <div id="pageLoader" class="page-loader">
-    <div class="loader-content">
-      <p class="loader-status">SYSTEM LOADING...</p>
-      
-      <div class="loader-bar">
-        <div id="loaderProgress" class="loader-progress"></div>
-      </div>
-      
-      <p id="loaderPercent" class="loader-percent">0%</p>
-    </div>
+    <div class="loader-content"><p class="loader-status">SYSTEM LOADING...</p><div class="loader-bar"><div id="loaderProgress" class="loader-progress"></div></div><p id="loaderPercent" class="loader-percent">0%</p></div>
   </div>
   <script src="js/common.js"></script>
 </body>
