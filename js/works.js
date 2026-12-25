@@ -7,13 +7,30 @@ let currentPage = 1;
 
 const itemsPerPage = 3;
 
-// 楽曲データを読み込む
-fetch("music-data.json")
-  .then(response => response.json())
-  .then(data => {
+// 楽曲データをWorkers API経由でD1から読み込む
+async function loadWorks() {
+  worksGrid.setAttribute("aria-busy", "true");
+  try {
+    const response = await fetch("/api/music");
+    if (!response.ok) throw new Error("Music API returned " + response.status);
+    const data = await response.json();
+    if (!Array.isArray(data)) throw new Error("Music API returned an invalid response");
     works = data;
+    currentPage = 1;
     displayWorks();
-  });
+  } catch (error) {
+    console.error("作品データをD1から読み込めませんでした", error);
+    worksGrid.replaceChildren();
+    pagination.replaceChildren();
+    const message = document.createElement("p");
+    message.className = "no-results";
+    message.setAttribute("role", "alert");
+    message.textContent = "作品データを読み込めませんでした。時間をおいて再度お試しください。";
+    worksGrid.append(message);
+  } finally {
+    worksGrid.setAttribute("aria-busy", "false");
+  }
+}
 
 // 動画を表示する
 function displayWorks() {
@@ -22,25 +39,32 @@ function displayWorks() {
 
   const currentWorks = works.slice(start, end);
 
-  worksGrid.innerHTML = currentWorks.map(work => `
-    <a
-      href="${work.url}"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="work-card"
-    >
-      <img
-        src="https://img.youtube.com/vi/${work.videoId}/hqdefault.jpg"
-        alt="${work.title}"
-      >
+  worksGrid.replaceChildren();
+  currentWorks.forEach((work) => {
+    const link = document.createElement("a");
+    link.href = work.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.className = "work-card";
 
-      <div class="work-info">
-        <span>MUSIC VIDEO</span>
-        <h3>${work.title}</h3>
-        <p>WATCH ON YOUTUBE ↗</p>
-      </div>
-    </a>
-  `).join("");
+    const image = document.createElement("img");
+    image.src = "https://img.youtube.com/vi/" + encodeURIComponent(work.videoId) + "/hqdefault.jpg";
+    image.alt = work.title;
+    image.loading = "lazy";
+    link.append(image);
+
+    const info = document.createElement("div");
+    info.className = "work-info";
+    const label = document.createElement("span");
+    label.textContent = "MUSIC VIDEO";
+    const title = document.createElement("h3");
+    title.textContent = work.title;
+    const watch = document.createElement("p");
+    watch.textContent = "WATCH ON YOUTUBE ↗";
+    info.append(label, title, watch);
+    link.append(info);
+    worksGrid.append(link);
+  });
 
   displayPagination();
 }
@@ -70,3 +94,5 @@ function changePage(page) {
   currentPage = page;
   displayWorks();
 }
+
+loadWorks();

@@ -12,26 +12,17 @@ document.addEventListener("DOMContentLoaded", () => {
       if (keyword.trim()) url.searchParams.set("q", keyword.trim());
       const response = await fetch(url);
       if (!response.ok) throw new Error("Music API returned " + response.status);
-      renderSongs(await response.json());
+      const songs = await response.json();
+      if (!Array.isArray(songs)) throw new Error("Music API returned an invalid response");
+      renderSongs(songs);
     } catch (error) {
-      console.error("楽曲データを読み込めませんでした", error);
-      try {
-        const response = await fetch("music-data.json");
-        if (!response.ok) throw new Error("Static music data could not be loaded");
-        const songs = await response.json();
-        const normalizedKeyword = keyword.trim().toLocaleLowerCase();
-        renderSongs(normalizedKeyword
-          ? songs.filter((song) => song.title.toLocaleLowerCase().includes(normalizedKeyword)
-              || (song.keywords || []).some((term) => term.toLocaleLowerCase().includes(normalizedKeyword)))
-          : songs);
-      } catch (fallbackError) {
-        console.error("代替の楽曲データも読み込めませんでした", fallbackError);
-        discographyList.replaceChildren();
-        const message = document.createElement("p");
-        message.className = "no-results";
-        message.textContent = "楽曲データを読み込めませんでした。時間をおいて再度お試しください。";
-        discographyList.append(message);
-      }
+      console.error("楽曲データをD1から読み込めませんでした", error);
+      discographyList.replaceChildren();
+      const message = document.createElement("p");
+      message.className = "no-results";
+      message.setAttribute("role", "alert");
+      message.textContent = "楽曲データを読み込めませんでした。時間をおいて再度お試しください。";
+      discographyList.append(message);
     } finally {
       discographyList.setAttribute("aria-busy", "false");
     }
