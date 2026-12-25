@@ -1,6 +1,5 @@
 -- Initial EMOTiON catalog copied from music-data.json.
 -- Apply after schema.sql; inserts are safe to repeat.
-BEGIN TRANSACTION;
 INSERT INTO songs (title, video_id, url) VALUES ('死ぬな！生きろ！', 'GPxXuYgek9g', 'https://youtu.be/GPxXuYgek9g') ON CONFLICT(video_id) DO UPDATE SET title = excluded.title, url = excluded.url;
 INSERT OR IGNORE INTO song_keywords (song_id, keyword) SELECT id, '死ぬな' FROM songs WHERE video_id = 'GPxXuYgek9g';
 INSERT OR IGNORE INTO song_keywords (song_id, keyword) SELECT id, '生きろ' FROM songs WHERE video_id = 'GPxXuYgek9g';
@@ -75,4 +74,3 @@ INSERT INTO songs (title, video_id, url) VALUES ('SAMURAI', 'euAFACeQbHM', 'http
 INSERT OR IGNORE INTO song_keywords (song_id, keyword) SELECT id, 'サムライ' FROM songs WHERE video_id = 'euAFACeQbHM';
 INSERT OR IGNORE INTO song_keywords (song_id, keyword) SELECT id, '侍' FROM songs WHERE video_id = 'euAFACeQbHM';
 INSERT OR IGNORE INTO song_keywords (song_id, keyword) SELECT id, 'samurai' FROM songs WHERE video_id = 'euAFACeQbHM';
-COMMIT;
