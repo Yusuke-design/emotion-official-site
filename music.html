@@ -209,47 +209,7 @@
 
 
 <div class="discography-list" id="discography-list">
-  <div class="discography-item">
-    <img src="images/new-generation.png" alt="NEW GENERATION">
-    <span>01</span>
-    <div>
-      <h3>NEW GENERATION</h3>
-      <p>EMOTiON ORIGINAL TRACK</p>
-    </div>
-  </div>
-
-
-<a
-  href="https://youtu.be/eaqEDLteQhg"
-  target="_blank"
-  rel="noopener noreferrer"
-  class="discography-item"
->
-  <img src="images/dream-city-tokyo.png" alt="DreamCityTokyo">
-  <span>02</span>
-  <div>
-    <h3>DreamCityTokyo</h3>
-    <p>EMOTiON ORIGINAL TRACK</p>
-  </div>
-  <span>▶ WATCH ON YOUTUBE ↗</span>
-</a>
-
-
-<a
-  href="https://youtu.be/cZLpq8C_p0k"
-  target="_blank"
-  rel="noopener noreferrer"
-  class="discography-item"
->
-  <img src="images/take-it-easy.png" alt="TAKE IT EASY!">
-  <span>03</span>
-  <div>
-    <h3>TAKE IT EASY!</h3>
-    <p>EMOTiON ORIGINAL TRACK</p>
-  </div>
-  <span>▶ WATCH ON YOUTUBE ↗</span>
-</a>
-
+  <p class="music-loading" role="status">楽曲を読み込み中...</p>
 </div>
 
   </section>
@@ -283,107 +243,7 @@
   <img src="" alt="">
 </div>
 
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const lightbox = document.getElementById("emotion-lightbox");
-    const lightboxImage = lightbox.querySelector("img");
-    const closeButton = document.getElementById("emotion-lightbox-close");
-    const searchInput = document.getElementById("music-search-input");
-    const discographyList = document.getElementById("discography-list");
-
-let songs = [];
-
-fetch("music-data.json")
-  .then((response) => response.json())
-  .then((data) => {
-    songs = data;
-    console.log("楽曲データを読み込みました", songs);
-  });
-document.getElementById("music-search-button").addEventListener("click", () => {
-  searchSongs();
-});
-
-function searchSongs() {
-  const keyword = searchInput.value.toLowerCase().trim();
-
-  const results = songs.filter((song) => {
-    const title = song.title.toLowerCase();
-    const keywords = (song.keywords || []).join(" ").toLowerCase();
-
-    return title.includes(keyword) || keywords.includes(keyword);
-  });
-if (results.length === 0) {
-  discographyList.innerHTML = `
-    <p class="no-results">
-      該当する楽曲がありません。
-    </p>
-  `;
-  return;
-}
-  const html = results.map((song) => {
-    return `
-      <a href="${song.url}" target="_blank" rel="noopener noreferrer" class="discography-item">
-        <img src="https://img.youtube.com/vi/${song.videoId}/hqdefault.jpg" alt="${song.title}">
-        <span>▶</span>
-        <div>
-          <h3>${song.title}</h3>
-          <p>EMOTiON ORIGINAL TRACK</p>
-        </div>
-        <span>WATCH ON YOUTUBE ↗</span>
-      </a>
-    `;
-  }).join("");
-
-  discographyList.innerHTML = html;
-}    // MUSICページ内のジャケット画像を取得
-    const images = document.querySelectorAll(
-      ".music-art img, .discography-item img"
-    );
-
-    function openLightbox(image) {
-      lightboxImage.src = image.src;
-      lightboxImage.alt = image.alt || "拡大画像";
-
-      lightbox.classList.add("active");
-      lightbox.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeLightbox() {
-      lightbox.classList.remove("active");
-      lightbox.setAttribute("aria-hidden", "true");
-      lightboxImage.src = "";
-      document.body.style.overflow = "";
-    }
-
-    images.forEach((image) => {
-      image.addEventListener("click", (event) => {
-        // 親要素のYouTubeリンクなどへの移動を防ぐ
-        event.preventDefault();
-        event.stopPropagation();
-
-        openLightbox(image);
-      });
-    });
-
-    // ×ボタンで閉じる
-    closeButton.addEventListener("click", closeLightbox);
-
-    // 背景部分をクリックして閉じる
-    lightbox.addEventListener("click", (event) => {
-      if (event.target === lightbox) {
-        closeLightbox();
-      }
-    });
-
-    // Escキーで閉じる
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && lightbox.classList.contains("active")) {
-        closeLightbox();
-      }
-    });
-  });
-</script>
+<script src="js/music.js"></script>
 <!-- Page Transition Loading -->
 <div id="pageLoader" class="page-loader">
   <div class="loader-content">

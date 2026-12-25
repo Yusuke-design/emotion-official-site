@@ -1,0 +1,10 @@
+name = "emotion-official-site"
+compatibility_date = "2026-12-25"
+pages_build_output_dir = "."
+
+# `wrangler d1 create emotion-music-db` can add this binding and its real
+# database_id. Keep the ID in Wrangler config; no credentials belong here.
+[[d1_databases]]
+binding = "DB"
+database_name = "emotion-music-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
