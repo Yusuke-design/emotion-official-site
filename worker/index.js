@@ -1,4 +1,5 @@
 import { onRequestGet as getMusic } from "../functions/api/music.js";
+import { handleAdminApi } from "./admin-api.js";
 
 export default {
   async fetch(request, env) {
@@ -17,6 +18,10 @@ export default {
 
       // Reuse the existing Pages Function's D1 query and response handling.
       return getMusic({ request, env });
+    }
+
+    if (url.pathname === "/api/admin/songs" || url.pathname.startsWith("/api/admin/songs/")) {
+      return handleAdminApi(request, env);
     }
 
     // Static assets are served directly by Workers Static Assets. This also

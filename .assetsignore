@@ -14,6 +14,7 @@
 /node_modules/
 /.github/
 /.env*
+/.dev.vars
 /scripts/
 /package.json
 /package-lock.json

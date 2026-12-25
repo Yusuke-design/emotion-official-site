@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#080812">
+  <title>MUSIC CONTROL // EMOTiON</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script src="/admin/admin.js" defer></script>
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="/">EMOTiON<span> / CONTROL</span></a>
+    <a class="back-link" href="/music.html">← MUSIC PAGE</a>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <p class="eyebrow">D1 DATABASE // AUTHORIZED ACCESS</p>
+      <h1>MUSIC <span>CONTROL</span></h1>
+      <p class="intro-copy">楽曲カタログと検索キーワードを管理します。変更は保存時にD1へ反映されます。</p>
+    </section>
+    <div id="notice" class="notice" role="status" aria-live="polite"></div>
+    <section class="workspace" aria-label="楽曲管理">
+      <section class="panel editor-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">TRACK EDITOR</p><h2 id="form-heading">NEW TRACK</h2></div>
+          <span class="live-indicator">D1 / LIVE</span>
+        </div>
+        <form id="song-form" autocomplete="off">
+          <input id="song-id" type="hidden">
+          <label>楽曲タイトル<input id="title" name="title" maxlength="200" required placeholder="楽曲タイトル"></label>
+          <label>YouTube動画ID<input id="video-id" name="videoId" maxlength="20" required placeholder="例: dQw4w9WgXcQ"><span id="video-id-status" class="video-id-status" role="status" aria-live="polite">URLから自動入力できます。手動入力も可能です。</span></label>
+          <label>リンクURL<input id="song-url" name="url" type="url" maxlength="2048" required placeholder="https://youtu.be/..."></label>
+          <fieldset class="keyword-field">
+            <legend>検索キーワード</legend>
+            <div class="keyword-add"><input id="keyword-input" maxlength="100" placeholder="キーワードを入力"><button id="add-keyword" class="button button-small" type="button">＋ ADD</button></div>
+            <section class="generator-box" aria-label="キーワード自動生成">
+              <div class="generator-heading"><h3>キーワード自動生成</h3><button id="generate-keywords" class="button button-small" type="button">GENERATE</button></div>
+              <p id="generator-status" class="field-hint" role="status" aria-live="polite">楽曲タイトルから候補を作ります。外部通信は行いません。</p>
+              <div id="keyword-candidates" class="keyword-candidates" aria-live="polite"></div>
+              <button id="add-selected-keywords" class="button button-small add-selected-button" type="button" hidden>選択した候補を追加</button>
+            </section>
+            <p class="field-hint registered-label">登録済みキーワード（編集・削除できます）</p>
+            <div id="keyword-list" class="keyword-list" aria-live="polite"></div>
+          </fieldset>
+          <div class="form-actions">
+            <button id="save-button" class="button button-primary" type="submit">SAVE TO D1</button>
+            <button id="cancel-edit" class="button button-quiet" type="button" hidden>キャンセル</button>
+          </div>
+        </form>
+      </section>
+      <section class="panel catalog-panel">
+        <div class="panel-heading catalog-heading">
+          <div><p class="eyebrow">D1 CATALOG</p><h2>TRACKS <span id="song-count">--</span></h2></div>
+          <button id="reload-button" class="button button-quiet" type="button">↻ RELOAD</button>
+        </div>
+        <div id="song-list" class="song-list" aria-live="polite" aria-busy="true">
+          <p class="empty-state">D1から楽曲を読み込んでいます…</p>
+        </div>
+      </section>
+    </section>
+    <footer>EMOTiON MUSIC DATABASE <span>•</span> ACCESS SESSION REQUIRED</footer>
+  </main>
+</body>
+</html>
