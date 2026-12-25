@@ -1,8 +1,6 @@
 -- SQLite schema for the EMOTiON music catalog.
 -- Search terms are stored separately so each song can have any number of keywords.
 
-PRAGMA foreign_keys = ON;
-
 CREATE TABLE IF NOT EXISTS songs (
   id         INTEGER PRIMARY KEY,
   title      TEXT NOT NULL,
