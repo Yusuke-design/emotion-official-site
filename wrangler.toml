@@ -13,4 +13,4 @@ run_worker_first = ["/api/*"]
 [[d1_databases]]
 binding = "DB"
 database_name = "emotion-music-db"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "2580dad3-4524-499a-9d84-a8cc21f5b760"
