@@ -1,6 +1,12 @@
 name = "emotion-official-site"
+main = "./worker/index.js"
 compatibility_date = "2026-12-25"
-pages_build_output_dir = "."
+workers_dev = true
+
+[assets]
+directory = "."
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
 
 # `wrangler d1 create emotion-music-db` can add this binding and its real
 # database_id. Keep the ID in Wrangler config; no credentials belong here.

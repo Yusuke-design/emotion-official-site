@@ -1,0 +1,19 @@
+# Keep Worker and Pages Function source out of the public static asset bundle.
+/worker/
+/functions/
+
+# Keep deployment configuration and database setup files private.
+/wrangler.toml
+/.assetsignore
+/*.sql
+
+# Exclude repository and local tooling state.
+/.git/
+/.gitignore
+/.wrangler/
+/node_modules/
+/.github/
+/.env*
+/scripts/
+/package.json
+/package-lock.json
