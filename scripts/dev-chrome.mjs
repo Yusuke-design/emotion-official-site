@@ -2,7 +2,7 @@ import { spawn } from "node:child_process";
 import { setTimeout as delay } from "node:timers/promises";
 
 const origin = "http://127.0.0.1:8787";
-const pageUrl = origin + "/music.html";
+const pageUrl = origin + "/";
 const wrangler = spawn(
   "npm",
   ["run", "dev"],
