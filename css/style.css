@@ -2495,7 +2495,8 @@ a.archive-card:hover {
     position: fixed;
     top: 0;
     right: 0;
-    width: min(82%, 340px);
+    width: min(88%, 380px);
+    max-width: 100vw;
     height: 100vh;
     height: 100dvh;
     box-sizing: border-box;
@@ -2503,10 +2504,12 @@ a.archive-card:hover {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    justify-content: center;
+    justify-content: flex-start;
+    overflow-y: auto;
+    overscroll-behavior: contain;
 
     gap: 0;
-    padding: 40px 30px;
+    padding: calc(28px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom));
 
     background: rgba(8, 7, 22, 0.98);
     border-left: 1px solid #00eaff;
@@ -2539,10 +2542,12 @@ a.archive-card:hover {
     width: 100%;
     box-sizing: border-box;
     color: #ffffff;
-    font-size: 13px;
-    letter-spacing: 2px;
+    font-size: 12px;
+    line-height: 1.55;
+    letter-spacing: 1.2px;
+    overflow-wrap: anywhere;
     text-decoration: none;
-    padding: 18px 0;
+    padding: 15px 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   }
 
