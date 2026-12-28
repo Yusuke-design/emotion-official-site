@@ -1,0 +1,258 @@
+<script setup>
+import { onBeforeUnmount, onMounted, ref } from "vue";
+import CharacterCard from "../components/CharacterCard.vue";
+import CommonButton from "../components/CommonButton.vue";
+import SectionHeading from "../components/SectionHeading.vue";
+import cocoImage from "../../images/coco.png";
+import homeImage from "../../images/home-main.png";
+import kyoyaImage from "../../images/kyoya.png";
+import newGenerationImage from "../../images/new-generation.png";
+import welcomeImage from "../../images/welcome.png";
+
+const openingVisible = ref(true);
+const openingHidden = ref(false);
+const openingStatus = ref("INITIALIZING SYSTEM...");
+const openingMessage = ref("PLEASE WAIT...");
+const openingProgress = ref(0);
+const openingFinale = ref(false);
+const welcomeShuttingDown = ref(false);
+const welcomeHidden = ref(false);
+const entering = ref(false);
+const quoteIndex = ref(-1);
+const quote = ref({ character: "CoCo", text: "小さな一歩だって、未来を変えるスタートだ！" });
+const quoteMessages = [
+  { character: "CoCo", text: "小さな一歩だって、未来を変えるスタートだ！" },
+  { character: "CoCo", text: "うまくいかない日も、明日の自分へのネタになる！" },
+  { character: "CoCo", text: "好きって気持ちは最強のエネルギーだぜ！" },
+  { character: "CoCo", text: "迷ったらワクワクするほうへ行ってみよう！" },
+  { character: "CoCo", text: "君のペースで大丈夫。ちゃんと前に進んでる！" },
+  { character: "CoCo", text: "笑顔ひとつで、景色はちょっと変わるんだ！" },
+  { character: "KYOYA", text: "今日の積み重ねが、確かな未来をつくります。" },
+  { character: "KYOYA", text: "焦らず一つずつ。続けることが力になります。" },
+  { character: "KYOYA", text: "迷いがあるのは、真剣に考えている証拠です。" },
+  { character: "KYOYA", text: "休むことも、前へ進むための大切な選択です。" },
+  { character: "KYOYA", text: "あなたの努力は、見えないところでも実を結んでいます。" },
+  { character: "KYOYA", text: "新しい一日には、新しい可能性が待っています。" },
+];
+
+const members = [
+  {
+    name: "KYOYA",
+    role: "EMOTiON MEMBER",
+    description: "真面目・堅実・誠実をモットーとする人物。冷静な視点と探究心を持ち、EMOTiONの世界を支える。",
+    image: kyoyaImage,
+    imageAlt: "KYOYA",
+    href: "members.html",
+    theme: "kyoya",
+  },
+  {
+    name: "CoCo",
+    role: "EMOTiON MEMBER",
+    description: "明るく自由奔放な盛り上げ担当。人を楽しませることが大好き。音楽や企画を通して、みんなに笑顔を届ける。",
+    image: cocoImage,
+    imageAlt: "CoCo",
+    href: "members.html",
+    theme: "coco",
+  },
+];
+
+const openingSteps = [
+  { text: "INITIALIZING SYSTEM...", progress: 25 },
+  { text: "LOADING EMOTION DATA...", progress: 50 },
+  { text: "CONNECTING TO NETWORK...", progress: 75 },
+  { text: "ACCESS GRANTED", progress: 100 },
+];
+const timers = [];
+let glowElement;
+let glowFrame = 0;
+let mouseX = 0;
+let mouseY = 0;
+let glowX = 0;
+let glowY = 0;
+
+function showRandomQuote() {
+  let nextIndex;
+  do {
+    nextIndex = Math.floor(Math.random() * quoteMessages.length);
+  } while (nextIndex === quoteIndex.value);
+  quoteIndex.value = nextIndex;
+  quote.value = quoteMessages[nextIndex];
+}
+
+function finishWelcomeAnimation(event) {
+  if (event.target !== event.currentTarget || event.animationName !== "digitalShutdown") return;
+  welcomeHidden.value = true;
+}
+
+function enterWorld() {
+  if (entering.value) return;
+  entering.value = true;
+  window.scrollTo({ top: 0, behavior: "auto" });
+  welcomeShuttingDown.value = true;
+  // Keep the overlay dismissible when reduced-motion settings disable CSS animations.
+  timers.push(window.setTimeout(() => {
+    welcomeHidden.value = true;
+  }, 900));
+}
+
+function onMouseMove(event) {
+  mouseX = event.clientX;
+  mouseY = event.clientY;
+  glowElement?.classList.add("active");
+}
+
+function onMouseLeave() {
+  glowElement?.classList.remove("active");
+}
+
+function animateGlow() {
+  glowX += (mouseX - glowX) * 0.12;
+  glowY += (mouseY - glowY) * 0.12;
+  if (glowElement) {
+    glowElement.style.left = `${glowX}px`;
+    glowElement.style.top = `${glowY}px`;
+  }
+  glowFrame = window.requestAnimationFrame(animateGlow);
+}
+
+onMounted(() => {
+  openingSteps.forEach((step, index) => {
+    timers.push(window.setTimeout(() => {
+      openingStatus.value = step.text;
+      openingProgress.value = step.progress;
+    }, index * 700));
+  });
+  timers.push(window.setTimeout(() => {
+    openingMessage.value = "WELCOME TO EMOTiON";
+    openingFinale.value = true;
+  }, 2800));
+  timers.push(window.setTimeout(() => {
+    openingHidden.value = true;
+  }, 3900));
+  timers.push(window.setTimeout(() => {
+    openingVisible.value = false;
+  }, 4900));
+
+  showRandomQuote();
+
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    glowElement = document.createElement("div");
+    glowElement.id = "cursor-glow";
+    document.body.append(glowElement);
+    document.addEventListener("mousemove", onMouseMove);
+    document.addEventListener("mouseleave", onMouseLeave);
+    glowFrame = window.requestAnimationFrame(animateGlow);
+  }
+});
+
+onBeforeUnmount(() => {
+  timers.forEach(window.clearTimeout);
+  document.removeEventListener("mousemove", onMouseMove);
+  document.removeEventListener("mouseleave", onMouseLeave);
+  if (glowFrame) window.cancelAnimationFrame(glowFrame);
+  glowElement?.remove();
+});
+</script>
+
+<template>
+  <div class="home-page">
+    <div v-if="openingVisible" id="opening" :class="{ hide: openingHidden }">
+      <div class="scanlines"></div>
+      <div class="noise"></div>
+      <div class="opening-content">
+        <p id="openingStatus">{{ openingStatus }}</p>
+        <h1 id="openingLogo" data-text="EMOTiON" :style="{ animation: openingFinale ? 'glitch 0.1s infinite' : undefined }">EMOTiON</h1>
+        <div class="loading-bar"><div id="loadingProgress" :style="{ width: `${openingProgress}%` }"></div></div>
+        <p id="openingMessage">{{ openingMessage }}</p>
+      </div>
+    </div>
+
+    <div
+      v-if="!welcomeHidden"
+      class="welcome-screen"
+      :class="{ 'digital-shutdown': welcomeShuttingDown, hide: welcomeHidden }"
+      @animationend="finishWelcomeAnimation"
+    >
+      <img :src="welcomeImage" alt="EMOTiON CoCo and KYOYA" class="welcome-image" />
+      <div class="welcome-overlay"></div>
+      <div class="welcome-content">
+        <p class="welcome-label">WELCOME TO OUR WORLD</p>
+        <h1 class="welcome-logo" data-text="EMOTiON">EMOTiON</h1>
+        <div class="welcome-dialogue">
+          <p><span>CoCo：</span>よぉ！待ってたぜ！</p>
+          <p><span>KYOYA：</span>来てくれると信じてましたよ！</p>
+        </div>
+        <button id="enterButton" class="enter-button" type="button" :disabled="entering" @click="enterWorld">
+          ENTER THE WORLD <span aria-hidden="true">→</span>
+        </button>
+        <p class="welcome-footer">A NEW ENTERTAINMENT EXPERIENCE</p>
+      </div>
+    </div>
+
+    <main>
+      <section class="hero">
+        <img
+          :src="homeImage"
+          alt="CoCoとKYOYAが向かい合うEMOTiONのメインビジュアル"
+          class="hero-image"
+        />
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <div class="eyebrow">THE FUTURE OF ENTERTAINMENT</div>
+          <h1>EMOT<span>i</span>ON</h1>
+          <p class="tagline">AI × 人間の想い<br />人の心を、動かす。</p>
+          <p class="description">AIの力を使ってでも、人の心を動かすエンタメを作る。<br />音楽と創造力で、新しい感動を生み出す。</p>
+          <CommonButton href="#about" label="DISCOVER MORE →" appearance="hero" />
+        </div>
+      </section>
+
+      <section id="about" class="section about">
+        <SectionHeading label="01 / ABOUT US" title="WHAT IS EMOTiON?" />
+        <p>EMOTiONは、AIと人間の想いを掛け合わせ、人の心を動かすエンターテインメントを創造する音楽グループです。音楽、映像、キャラクターを通して、新しい世界と感情を届けます。</p>
+      </section>
+
+      <section id="daily-quote" class="section daily-quote" aria-labelledby="daily-quote-title">
+        <SectionHeading id="daily-quote-title" label="A MESSAGE FROM EMOTiON" title="今日のひとこと" description="CoCoとKYOYAから、今日を彩るメッセージ。" />
+        <div class="daily-quote-panel" aria-live="polite" aria-atomic="true">
+          <p class="daily-quote-kicker">DAILY TRANSMISSION</p>
+          <p class="daily-quote-character">{{ quote.character }}</p>
+          <p class="daily-quote-message">{{ quote.text }}</p>
+        </div>
+        <button class="daily-quote-button" type="button" @click="showRandomQuote">別の言葉を見る <span aria-hidden="true">↻</span></button>
+      </section>
+
+      <section id="members" class="section members">
+        <SectionHeading label="02 / MEMBERS" title="OUR MEMBERS" description="EMOTiONを彩る2人のメンバー。それぞれの個性と魅力をご紹介します。" />
+        <div class="home-member-grid">
+          <CharacterCard v-for="member in members" :key="member.name" v-bind="member" />
+        </div>
+        <div class="members-more"><CommonButton href="members.html" label="VIEW ALL MEMBERS →" appearance="hero" /></div>
+      </section>
+
+      <section id="music" class="section music">
+        <SectionHeading label="03 / FEATURED MUSIC" title="OUR MUSIC" description="EDMを中心に、さまざまな音楽を制作。EMOTiONが生み出すサウンドを体験してください。" />
+        <div class="featured-track">
+          <div class="featured-track-image"><img :src="newGenerationImage" alt="NEW GENERATION ジャケット画像" /></div>
+          <div class="featured-track-info">
+            <p class="featured-track-label">EMOTiON ORIGINAL TRACK</p>
+            <h3>NEW GENERATION</h3>
+            <p class="featured-track-description">新しい時代を切り拓く。AIと人間の想いが交差する、EMOTiONの新たな可能性を表現した一曲。</p>
+            <a href="music.html" class="music-button">DISCOVER MUSIC →</a>
+          </div>
+        </div>
+        <div class="music-more"><CommonButton href="music.html" label="VIEW ALL MUSIC →" appearance="hero" /></div>
+      </section>
+
+      <section id="contents" class="section latest-contents">
+        <SectionHeading label="04 / LATEST CONTENTS" title="FOLLOW OUR WORLD" description="音楽、映像、キャラクターたちの最新情報。EMOTiONの活動を各SNSでお楽しみください。" />
+        <div class="social-grid">
+          <a href="contents.html" class="social-card youtube-card"><div class="social-icon">▶</div><h3>YouTube</h3><p class="social-category">MUSIC VIDEOS / SHORTS</p><p>オリジナル楽曲やミュージックビデオ、ショート動画を公開。</p><span>VISIT CHANNEL →</span></a>
+          <a href="contents.html" class="social-card instagram-card"><div class="social-icon">◎</div><h3>Instagram</h3><p class="social-category">PHOTOS / REELS</p><p>キャラクターや作品、EMOTiONの日常を発信。</p><span>FOLLOW US →</span></a>
+          <a href="contents.html" class="social-card tiktok-card"><div class="social-icon">♪</div><h3>TikTok</h3><p class="social-category">SHORT VIDEOS</p><p>音楽とキャラクターで楽しむショートコンテンツ。</p><span>FOLLOW US →</span></a>
+          <a href="contents.html" class="social-card x-card"><div class="social-icon">𝕏</div><h3>X</h3><p class="social-category">NEWS / UPDATES</p><p>最新情報や制作活動のお知らせを発信。</p><span>FOLLOW US →</span></a>
+        </div>
+        <div class="contents-more"><CommonButton href="contents.html" label="VIEW ALL CONTENTS →" appearance="hero" /></div>
+      </section>
+    </main>
+  </div>
+</template>

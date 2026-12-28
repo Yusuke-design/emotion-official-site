@@ -24,6 +24,14 @@ export default {
       return handleAdminApi(request, env);
     }
 
+    // Keep the Vue verification URL stable while serving its compiled bundle.
+    // Source SFC files remain excluded from static assets and are never exposed.
+    if (url.pathname === "/vue.html") {
+      const previewUrl = new URL(request.url);
+      previewUrl.pathname = "/dist-vue/vue.html";
+      return env.ASSETS.fetch(new Request(previewUrl, request));
+    }
+
     // Static assets are served directly by Workers Static Assets. This also
     // provides the normal asset/missing-file behavior for Worker-routed paths.
     return env.ASSETS.fetch(request);

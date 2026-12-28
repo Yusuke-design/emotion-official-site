@@ -1,10 +1,11 @@
 <script setup>
-import { onBeforeUnmount, ref } from "vue";
+import { onBeforeUnmount, onMounted, ref } from "vue";
 import CharacterCard from "./components/CharacterCard.vue";
 import CommonButton from "./components/CommonButton.vue";
 import Footer from "./components/Footer.vue";
 import Header from "./components/Header.vue";
 import MusicCard from "./components/MusicCard.vue";
+import Home from "./pages/Home.vue";
 import Music from "./pages/Music.vue";
 import PageHero from "./components/PageHero.vue";
 import PageLoader from "./components/PageLoader.vue";
@@ -18,7 +19,16 @@ import tumblerImage from "../assets/shop/tumbler.png";
 import tshirtImage from "../assets/shop/emotion-tshirt.png";
 
 const loaderVisible = ref(false);
-const showMusicPreview = new URLSearchParams(window.location.search).get("page") === "music";
+const previewPage = new URLSearchParams(window.location.search).get("page");
+const showMusicPreview = previewPage === "music";
+const showComponentPreview = previewPage === "components";
+onMounted(() => {
+  document.title = showMusicPreview
+    ? "MUSIC | EMOTiON OFFICIAL"
+    : showComponentPreview
+      ? "EMOTiON | Vue Preview"
+      : "EMOTiON OFFICIAL";
+});
 let loaderTimer;
 
 function previewLoader() {
@@ -79,7 +89,7 @@ const products = [
 
 <template>
   <Music v-if="showMusicPreview" />
-  <div v-else class="preview-shell">
+  <div v-else-if="showComponentPreview" class="preview-shell">
     <Header />
 
     <PageHero
@@ -132,5 +142,11 @@ const products = [
 
     <Footer class="preview-footer" />
     <PageLoader :visible="loaderVisible" status="LOADING COMPONENT PREVIEW..." :progress="72" />
+  </div>
+  <div v-else class="home-shell">
+    <Header current-page="home" />
+    <Home />
+    <Footer copyright="© 2026 EMOTiON OFFICIAL" />
+    <PageLoader :visible="false" />
   </div>
 </template>

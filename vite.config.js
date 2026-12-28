@@ -2,7 +2,10 @@ import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 import { resolve } from "node:path";
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
+  // The Worker serves the built preview from /dist-vue while Vite development
+  // keeps using its normal root paths.
+  base: command === "build" ? "/dist-vue/" : "/",
   plugins: [vue()],
   // During Vue page development, send API requests to the existing local Worker.
   // This proxy is used only by Vite's dev server and does not affect production.
@@ -20,4 +23,4 @@ export default defineConfig({
       input: resolve(process.cwd(), "vue.html"),
     },
   },
-});
+}));
