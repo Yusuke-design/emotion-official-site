@@ -22,7 +22,9 @@ body {
 }
 
 /* The mobile navigation drawer slides just beyond the viewport while closed. */
-.home-shell {
+.home-shell,
+.music-page,
+.preview-shell {
   overflow-x: clip;
 }
 

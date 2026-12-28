@@ -262,7 +262,7 @@ onBeforeUnmount(() => {
           <p class="description">AIの力を使ってでも、人の心を動かすエンタメを作る。<br />音楽と創造力で、新しい感動を生み出す。</p>
           <div class="home-hero-actions">
             <CommonButton href="#about" label="DISCOVER MORE →" appearance="hero" />
-            <CommonButton href="music.html" label="MUSIC ↗" appearance="hero" />
+            <CommonButton href="/vue.html?page=music" label="MUSIC ↗" appearance="hero" />
             <CommonButton href="contents.html" label="CONTENTS ↗" appearance="hero" />
           </div>
         </div>
@@ -299,7 +299,7 @@ onBeforeUnmount(() => {
             <p class="featured-track-label">EMOTiON ORIGINAL TRACK</p>
             <h3>NEW GENERATION</h3>
             <p class="featured-track-description">新しい時代を切り拓く。AIと人間の想いが交差する、EMOTiONの新たな可能性を表現した一曲。</p>
-            <a href="music.html" class="music-button">DISCOVER MUSIC →</a>
+            <a href="/vue.html?page=music" class="music-button">DISCOVER MUSIC →</a>
           </div>
         </div>
         <div class="discography-list home-discography-list" :aria-busy="musicLoading">
@@ -316,7 +316,7 @@ onBeforeUnmount(() => {
             :number="index + 1"
           />
         </div>
-        <div class="music-more"><CommonButton href="music.html" label="VIEW ALL MUSIC →" appearance="hero" /></div>
+        <div class="music-more"><CommonButton href="/vue.html?page=music" label="VIEW ALL MUSIC →" appearance="hero" /></div>
       </section>
 
       <section id="shop" class="section shop-page home-shop">
