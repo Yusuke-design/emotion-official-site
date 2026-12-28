@@ -24,7 +24,7 @@ const props = defineProps({
       { href: "/vue.html?page=contents", label: "05 / CONTENTS", page: "contents" },
       { href: "/vue.html?page=diagnosis", label: "06 / PERSONALITY DIAGNOSIS", page: "diagnosis" },
       { href: "/vue.html?page=shop", label: "07 / SHOP", page: "shop" },
-      { href: "contact.html", label: "08 / CONTACT", page: "contact" },
+      { href: "/vue.html?page=contact", label: "08 / CONTACT", page: "contact" },
     ],
   },
 });

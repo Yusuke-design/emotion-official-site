@@ -265,6 +265,7 @@ onBeforeUnmount(() => {
             <CommonButton href="/vue.html?page=about" label="ABOUT ↗" appearance="hero" />
             <CommonButton href="/vue.html?page=music" label="MUSIC ↗" appearance="hero" />
             <CommonButton href="/vue.html?page=contents" label="CONTENTS ↗" appearance="hero" />
+            <CommonButton href="/vue.html?page=contact" label="CONTACT ↗" appearance="hero" />
           </div>
         </div>
       </section>
