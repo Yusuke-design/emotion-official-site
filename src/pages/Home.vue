@@ -3,12 +3,15 @@ import { onBeforeUnmount, onMounted, ref } from "vue";
 import CharacterCard from "../components/CharacterCard.vue";
 import CommonButton from "../components/CommonButton.vue";
 import MusicCard from "../components/MusicCard.vue";
+import ProductCard from "../components/ProductCard.vue";
 import SectionHeading from "../components/SectionHeading.vue";
 import cocoImage from "../../images/coco.png";
 import homeImage from "../../images/home-main.png";
 import kyoyaImage from "../../images/kyoya.png";
 import newGenerationImage from "../../images/new-generation.png";
 import welcomeImage from "../../images/welcome.png";
+import hoodieImage from "../../assets/shop/emotion-hoodie.png";
+import tshirtImage from "../../assets/shop/emotion-tshirt.png";
 
 const openingVisible = ref(true);
 const openingHidden = ref(false);
@@ -57,6 +60,31 @@ const members = [
     imageAlt: "CoCo",
     href: "members.html",
     theme: "coco",
+  },
+];
+
+const products = [
+  {
+    title: "EMOTiON オリジナルパーカー",
+    image: hoodieImage,
+    imageAlt: "白いEMOTiONロゴが胸元に入った黒いオリジナルパーカー",
+    href: "https://suzuri.jp/mafuyu91228496/21907196/hoodie/s/black",
+    collection: "EMOTiON ORIGINALS",
+    category: "APPAREL",
+    specification: "プルオーバーパーカー / BLACK",
+    description: "胸元にEMOTiONのロゴをプリントした、ブラックのプルオーバーパーカー。",
+    productNumber: 5,
+  },
+  {
+    title: "EMOTiON オリジナルTシャツ",
+    image: tshirtImage,
+    imageAlt: "フロントにEMOTiONロゴをあしらったブラックTシャツ",
+    href: "https://suzuri.jp/mafuyu91228496/21907196/t-shirt/s/black",
+    collection: "EMOTiON ORIGINALS",
+    category: "APPAREL",
+    specification: "Tシャツ / BLACK",
+    description: "胸元にEMOTiONのロゴをプリントした、ブラックのTシャツ。",
+    productNumber: 6,
   },
 ];
 
@@ -232,7 +260,11 @@ onBeforeUnmount(() => {
           <h1>EMOT<span>i</span>ON</h1>
           <p class="tagline">AI × 人間の想い<br />人の心を、動かす。</p>
           <p class="description">AIの力を使ってでも、人の心を動かすエンタメを作る。<br />音楽と創造力で、新しい感動を生み出す。</p>
-          <CommonButton href="#about" label="DISCOVER MORE →" appearance="hero" />
+          <div class="home-hero-actions">
+            <CommonButton href="#about" label="DISCOVER MORE →" appearance="hero" />
+            <CommonButton href="music.html" label="MUSIC ↗" appearance="hero" />
+            <CommonButton href="contents.html" label="CONTENTS ↗" appearance="hero" />
+          </div>
         </div>
       </section>
 
@@ -287,6 +319,20 @@ onBeforeUnmount(() => {
         <div class="music-more"><CommonButton href="music.html" label="VIEW ALL MUSIC →" appearance="hero" /></div>
       </section>
 
+      <section id="shop" class="section shop-page home-shop">
+        <SectionHeading
+          label="05 / SHOP"
+          title="TAKE EMOTiON HOME."
+          description="EMOTiONのオリジナルアパレルをSUZURIで販売中です。お気に入りのアイテムを見つけてください。"
+        />
+        <div class="home-shop-products">
+          <ProductCard v-for="product in products" :key="product.title" v-bind="product" />
+        </div>
+        <div class="home-shop-more">
+          <CommonButton href="shop.html" label="VISIT THE SHOP →" appearance="hero" />
+        </div>
+      </section>
+
       <section id="contents" class="section latest-contents">
         <SectionHeading label="04 / LATEST CONTENTS" title="FOLLOW OUR WORLD" description="音楽、映像、キャラクターたちの最新情報。EMOTiONの活動を各SNSでお楽しみください。" />
         <div class="social-grid">
@@ -300,3 +346,46 @@ onBeforeUnmount(() => {
     </main>
   </div>
 </template>
+
+<style scoped>
+.home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.home-hero-actions :deep(.hero-button) {
+  margin-top: 30px;
+  padding: 14px 22px;
+}
+
+.home-shop-products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 1160px;
+  margin: 32px auto 0;
+}
+
+.home-shop-more {
+  margin-top: 34px;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .home-hero-actions {
+    gap: 8px;
+  }
+
+  .home-hero-actions :deep(.hero-button) {
+    margin-top: 24px;
+    padding: 13px 16px;
+    font-size: 10px;
+  }
+
+  .home-shop-products {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+</style>

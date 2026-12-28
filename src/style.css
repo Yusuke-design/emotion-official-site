@@ -21,6 +21,11 @@ body {
     #080812;
 }
 
+/* The mobile navigation drawer slides just beyond the viewport while closed. */
+.home-shell {
+  overflow-x: clip;
+}
+
 body.drawer-open {
   overflow: hidden;
 }
