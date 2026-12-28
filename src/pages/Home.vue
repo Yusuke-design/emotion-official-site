@@ -2,6 +2,7 @@
 import { onBeforeUnmount, onMounted, ref } from "vue";
 import CharacterCard from "../components/CharacterCard.vue";
 import CommonButton from "../components/CommonButton.vue";
+import MusicCard from "../components/MusicCard.vue";
 import SectionHeading from "../components/SectionHeading.vue";
 import cocoImage from "../../images/coco.png";
 import homeImage from "../../images/home-main.png";
@@ -20,6 +21,9 @@ const welcomeHidden = ref(false);
 const entering = ref(false);
 const quoteIndex = ref(-1);
 const quote = ref({ character: "CoCo", text: "小さな一歩だって、未来を変えるスタートだ！" });
+const songs = ref([]);
+const musicLoading = ref(true);
+const musicError = ref("");
 const quoteMessages = [
   { character: "CoCo", text: "小さな一歩だって、未来を変えるスタートだ！" },
   { character: "CoCo", text: "うまくいかない日も、明日の自分へのネタになる！" },
@@ -69,6 +73,30 @@ let mouseX = 0;
 let mouseY = 0;
 let glowX = 0;
 let glowY = 0;
+let musicRequest;
+
+async function loadSongs() {
+  musicRequest?.abort();
+  const controller = new AbortController();
+  musicRequest = controller;
+  musicLoading.value = true;
+  musicError.value = "";
+
+  try {
+    const response = await fetch("/api/music", { signal: controller.signal });
+    if (!response.ok) throw new Error(`Music API returned ${response.status}`);
+    const payload = await response.json();
+    if (!Array.isArray(payload)) throw new Error("Music API returned an invalid response");
+    songs.value = payload;
+  } catch (error) {
+    if (error.name === "AbortError") return;
+    console.error("楽曲データをD1から読み込めませんでした", error);
+    musicError.value = "楽曲データを読み込めませんでした。時間をおいて再度お試しください。";
+    songs.value = [];
+  } finally {
+    if (!controller.signal.aborted) musicLoading.value = false;
+  }
+}
 
 function showRandomQuote() {
   let nextIndex;
@@ -134,6 +162,7 @@ onMounted(() => {
   }, 4900));
 
   showRandomQuote();
+  loadSongs();
 
   if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     glowElement = document.createElement("div");
@@ -146,6 +175,7 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
+  musicRequest?.abort();
   timers.forEach(window.clearTimeout);
   document.removeEventListener("mousemove", onMouseMove);
   document.removeEventListener("mouseleave", onMouseLeave);
@@ -239,6 +269,20 @@ onBeforeUnmount(() => {
             <p class="featured-track-description">新しい時代を切り拓く。AIと人間の想いが交差する、EMOTiONの新たな可能性を表現した一曲。</p>
             <a href="music.html" class="music-button">DISCOVER MUSIC →</a>
           </div>
+        </div>
+        <div class="discography-list home-discography-list" :aria-busy="musicLoading">
+          <p v-if="musicLoading" class="music-loading" role="status">楽曲を読み込み中...</p>
+          <p v-else-if="musicError" class="no-results" role="alert">{{ musicError }}</p>
+          <p v-else-if="songs.length === 0" class="no-results" role="status">楽曲データはまだ登録されていません。</p>
+          <MusicCard
+            v-for="(song, index) in songs"
+            :key="song.videoId || song.url || song.title"
+            :title="song.title"
+            :image="`https://img.youtube.com/vi/${encodeURIComponent(song.videoId)}/hqdefault.jpg`"
+            :image-alt="`${song.title}のYouTube画像`"
+            :href="song.url"
+            :number="index + 1"
+          />
         </div>
         <div class="music-more"><CommonButton href="music.html" label="VIEW ALL MUSIC →" appearance="hero" /></div>
       </section>
