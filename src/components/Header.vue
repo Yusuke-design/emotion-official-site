@@ -1,0 +1,80 @@
+<script setup>
+import { onBeforeUnmount, onMounted, ref, watch } from "vue";
+
+const props = defineProps({
+  currentPage: {
+    type: String,
+    default: "",
+  },
+  items: {
+    type: Array,
+    default: () => [
+      { href: "/index.html", label: "01 / HOME", page: "home" },
+      { href: "/about.html", label: "02 / ABOUT", page: "about" },
+      { href: "/members.html", label: "03 / MEMBERS", page: "members" },
+      { href: "/music.html", label: "04 / MUSIC", page: "music" },
+      { href: "/contents.html", label: "05 / CONTENTS", page: "contents" },
+      { href: "/diagnosis.html", label: "06 / PERSONALITY DIAGNOSIS", page: "diagnosis" },
+      { href: "/shop.html", label: "07 / SHOP", page: "shop" },
+      { href: "/contact.html", label: "08 / CONTACT", page: "contact" },
+    ],
+  },
+});
+
+const isOpen = ref(false);
+
+function closeMenu() {
+  isOpen.value = false;
+}
+
+function onKeydown(event) {
+  if (event.key === "Escape") closeMenu();
+}
+
+onMounted(() => document.addEventListener("keydown", onKeydown));
+onBeforeUnmount(() => document.removeEventListener("keydown", onKeydown));
+watch(isOpen, (open) => {
+  document.body.classList.toggle("drawer-open", open);
+});
+onBeforeUnmount(() => document.body.classList.remove("drawer-open"));
+</script>
+
+<template>
+  <header>
+    <a href="/index.html" class="logo">EMOTiON</a>
+
+    <button
+      class="menu-toggle"
+      :class="{ active: isOpen }"
+      type="button"
+      :aria-label="isOpen ? 'メニューを閉じる' : 'メニューを開く'"
+      :aria-expanded="isOpen"
+      aria-controls="globalNav"
+      @click="isOpen = !isOpen"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav id="globalNav" :class="{ active: isOpen }" aria-label="メインナビゲーション">
+      <div class="drawer-title">NAVIGATION</div>
+      <a
+        v-for="item in props.items"
+        :key="item.page"
+        :href="item.href"
+        :aria-current="props.currentPage === item.page ? 'page' : undefined"
+        @click="closeMenu"
+      >
+        {{ item.label }}
+      </a>
+    </nav>
+  </header>
+
+  <div
+    class="drawer-backdrop"
+    :class="{ active: isOpen }"
+    aria-hidden="true"
+    @click="closeMenu"
+  ></div>
+</template>

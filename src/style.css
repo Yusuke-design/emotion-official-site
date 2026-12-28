@@ -1,0 +1,98 @@
+:root {
+  color-scheme: dark;
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+  color: #f7f5ff;
+  background: #080812;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 76% 45%, rgba(84, 44, 139, 0.24), transparent 38%),
+    radial-gradient(ellipse at 18% 85%, rgba(0, 119, 148, 0.12), transparent 34%),
+    #080812;
+}
+
+body.drawer-open {
+  overflow: hidden;
+}
+
+a {
+  color: inherit;
+}
+
+.preview-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.preview-label,
+.preview-footer {
+  color: #00e5ff;
+  font-family: Orbitron, sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.preview-content {
+  width: min(100% - 44px, 1000px);
+  margin: auto;
+  padding: 100px 0;
+}
+
+.preview-label {
+  margin: 0 0 24px;
+}
+
+.preview-content h1 {
+  margin: 0;
+  font-family: Orbitron, sans-serif;
+  font-size: clamp(42px, 9vw, 96px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+}
+
+.preview-content h1 span {
+  color: transparent;
+  background: linear-gradient(90deg, #fff 0%, #b58aff 48%, #00e5ff 100%);
+  background-clip: text;
+}
+
+.preview-copy {
+  max-width: 560px;
+  margin: 28px 0 0;
+  color: #aaa8ba;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.preview-link {
+  width: min(100%, 300px);
+  margin-top: 34px;
+  padding: 16px 18px;
+  display: flex;
+  justify-content: space-between;
+  border: 1px solid rgba(0, 229, 255, 0.52);
+  background: rgba(0, 133, 158, 0.12);
+  text-decoration: none;
+}
+
+.preview-link span {
+  color: #00e5ff;
+}
+
+@media (max-width: 520px) {
+  .preview-content {
+    padding: 72px 0;
+  }
+}
