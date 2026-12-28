@@ -330,7 +330,7 @@ onBeforeUnmount(() => {
           <ProductCard v-for="product in products" :key="product.title" v-bind="product" />
         </div>
         <div class="home-shop-more">
-          <CommonButton href="shop.html" label="VISIT THE SHOP →" appearance="hero" />
+          <CommonButton href="/vue.html?page=shop" label="VISIT THE SHOP →" appearance="hero" />
         </div>
       </section>
 

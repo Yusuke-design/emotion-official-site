@@ -31,7 +31,7 @@ const activities = [
     title: "CREATIVE",
     description: "漫画、グッズ、デジタルコンテンツなど、さまざまな作品を制作します。",
     action: "EXPLORE CREATIVE →",
-    href: "shop.html",
+    href: "/vue.html?page=shop",
   },
 ];
 </script>

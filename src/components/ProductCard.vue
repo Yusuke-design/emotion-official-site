@@ -10,17 +10,19 @@ const props = defineProps({
   specification: { type: String, default: "" },
   productNumber: { type: [String, Number], default: "" },
   buyLabel: { type: String, default: "SUZURIで購入する" },
+  imageClass: { type: String, default: "" },
+  visualMark: { type: String, default: "" },
 });
 </script>
 
 <template>
   <article class="shop-product-card preview-product-card">
     <div class="shop-product-visual has-product-photo">
-      <div class="shop-photo-crop">
+      <div class="shop-photo-crop" :class="props.imageClass">
         <img class="shop-product-photo" :src="props.image" :alt="props.imageAlt || props.title" loading="lazy" />
       </div>
       <span v-if="props.productNumber !== ''" class="shop-product-no">ITEM {{ props.productNumber }}</span>
-      <span class="shop-product-mark" aria-hidden="true">EMOTiON / {{ props.category }}</span>
+      <span class="shop-product-mark" aria-hidden="true">{{ props.visualMark || `EMOTiON / ${props.category}` }}</span>
     </div>
     <div class="shop-product-info">
       <p class="shop-product-collection">{{ props.collection }} <span>{{ props.category }}</span></p>
