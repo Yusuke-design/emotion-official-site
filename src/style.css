@@ -24,8 +24,126 @@ body {
 /* The mobile navigation drawer slides just beyond the viewport while closed. */
 .home-shell,
 .music-page,
+.about-page,
+.contents-page,
+.shop-page,
+.diagnosis-vue-page,
+.contact-page,
 .preview-shell {
   overflow-x: clip;
+}
+
+/* Keep the full eight-link Vue navigation usable on tablet and compact desktop widths. */
+@media (min-width: 701px) and (max-width: 1200px) {
+  .vue-site-header {
+    position: relative;
+    min-height: 78px;
+    padding-inline: 5%;
+  }
+
+  .vue-site-header .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    width: 48px;
+    height: 48px;
+    padding: 10px;
+    background: transparent;
+    border: 1px solid #00eaff;
+    cursor: pointer;
+    z-index: 1002;
+  }
+
+  .vue-site-header .menu-toggle span {
+    width: 25px;
+    height: 2px;
+    margin: 0;
+  }
+
+  .vue-site-header .menu-toggle.active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  .vue-site-header .menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .vue-site-header .menu-toggle.active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  .vue-site-header nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(88%, 380px);
+    max-width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    gap: 0;
+    padding: 28px 24px;
+    background: rgba(8, 7, 22, 0.98);
+    border-left: 1px solid #00eaff;
+    box-shadow: -10px 0 35px rgba(0, 234, 255, 0.12);
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform 0.35s ease, visibility 0.35s;
+    z-index: 1001;
+  }
+
+  .vue-site-header nav.active {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .vue-site-header .drawer-title {
+    display: block;
+    color: #00eaff;
+    font-size: 13px;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(0, 234, 255, 0.35);
+  }
+
+  .vue-site-header nav a {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    color: #fff;
+    font-size: 12px;
+    line-height: 1.55;
+    letter-spacing: 1.2px;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .vue-site-header + .drawer-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.35s;
+    z-index: 999;
+  }
+
+  .vue-site-header + .drawer-backdrop.active {
+    opacity: 1;
+    visibility: visible;
+  }
 }
 
 body.drawer-open {

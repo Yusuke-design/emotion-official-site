@@ -137,7 +137,7 @@ const products = [
           title="ONE DESIGN. MANY PAGES."
           description="見出しのラベル、タイトル、説明をpropsから指定できます。"
         />
-        <CommonButton href="contact.html" label="CONTACT EMOTiON" appearance="hero">
+        <CommonButton href="/vue.html?page=contact" label="CONTACT EMOTiON" appearance="hero">
           <span aria-hidden="true">↗</span>
         </CommonButton>
         <CommonButton

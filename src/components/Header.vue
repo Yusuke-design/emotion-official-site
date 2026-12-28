@@ -8,7 +8,7 @@ const props = defineProps({
   },
   logoHref: {
     type: String,
-    default: "index.html",
+    default: "/vue.html",
   },
   currentPage: {
     type: String,
@@ -17,7 +17,7 @@ const props = defineProps({
   items: {
     type: Array,
     default: () => [
-      { href: "index.html", label: "01 / HOME", page: "home" },
+      { href: "/vue.html", label: "01 / HOME", page: "home" },
       { href: "/vue.html?page=about", label: "02 / ABOUT", page: "about" },
       { href: "/vue.html?page=members", label: "03 / MEMBERS", page: "members" },
       { href: "/vue.html?page=music", label: "04 / MUSIC", page: "music" },
@@ -48,7 +48,7 @@ onBeforeUnmount(() => document.body.classList.remove("drawer-open"));
 </script>
 
 <template>
-  <header>
+  <header class="vue-site-header">
     <a :href="props.logoHref" class="logo">{{ props.logo }}</a>
 
     <button
