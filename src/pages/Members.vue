@@ -275,7 +275,7 @@ function nextConversation() {
           title="MORE ABOUT MEMBERS"
           description="メンバーの個性や日常、活動の裏側も動画で発信しています。"
         />
-        <CommonButton href="contents.html" label="EXPLORE CONTENTS →" appearance="hero" />
+        <CommonButton href="/vue.html?page=contents" label="EXPLORE CONTENTS →" appearance="hero" />
       </section>
     </main>
 

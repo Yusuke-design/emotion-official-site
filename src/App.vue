@@ -7,6 +7,7 @@ import Header from "./components/Header.vue";
 import MusicCard from "./components/MusicCard.vue";
 import Home from "./pages/Home.vue";
 import About from "./pages/About.vue";
+import Contents from "./pages/Contents.vue";
 import Members from "./pages/Members.vue";
 import Music from "./pages/Music.vue";
 import PageHero from "./components/PageHero.vue";
@@ -25,6 +26,7 @@ const previewPage = new URLSearchParams(window.location.search).get("page");
 const showMusicPreview = previewPage === "music";
 const showMembersPreview = previewPage === "members";
 const showAboutPreview = previewPage === "about";
+const showContentsPreview = previewPage === "contents";
 const showComponentPreview = previewPage === "components";
 onMounted(() => {
   document.title = showMusicPreview
@@ -33,9 +35,11 @@ onMounted(() => {
       ? "MEMBERS | EMOTiON OFFICIAL"
       : showAboutPreview
         ? "ABOUT | EMOTiON OFFICIAL"
-    : showComponentPreview
-      ? "EMOTiON | Vue Preview"
-      : "EMOTiON OFFICIAL";
+        : showContentsPreview
+          ? "CONTENTS LIBRARY | EMOTiON"
+          : showComponentPreview
+            ? "EMOTiON | Vue Preview"
+            : "EMOTiON OFFICIAL";
 });
 let loaderTimer;
 
@@ -99,6 +103,7 @@ const products = [
   <Music v-if="showMusicPreview" />
   <Members v-else-if="showMembersPreview" />
   <About v-else-if="showAboutPreview" />
+  <Contents v-else-if="showContentsPreview" />
   <div v-else-if="showComponentPreview" class="preview-shell">
     <Header />
 

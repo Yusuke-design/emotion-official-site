@@ -17,7 +17,7 @@ const activities = [
     title: "MOVIE",
     description: "ミュージックビデオやショート動画など、映像による表現に挑戦します。",
     action: "EXPLORE MOVIES →",
-    href: "contents.html",
+    href: "/vue.html?page=contents",
   },
   {
     number: "03",

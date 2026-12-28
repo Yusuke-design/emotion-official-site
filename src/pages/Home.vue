@@ -264,7 +264,7 @@ onBeforeUnmount(() => {
             <CommonButton href="#about" label="DISCOVER MORE →" appearance="hero" />
             <CommonButton href="/vue.html?page=about" label="ABOUT ↗" appearance="hero" />
             <CommonButton href="/vue.html?page=music" label="MUSIC ↗" appearance="hero" />
-            <CommonButton href="contents.html" label="CONTENTS ↗" appearance="hero" />
+            <CommonButton href="/vue.html?page=contents" label="CONTENTS ↗" appearance="hero" />
           </div>
         </div>
       </section>
@@ -337,12 +337,12 @@ onBeforeUnmount(() => {
       <section id="contents" class="section latest-contents">
         <SectionHeading label="04 / LATEST CONTENTS" title="FOLLOW OUR WORLD" description="音楽、映像、キャラクターたちの最新情報。EMOTiONの活動を各SNSでお楽しみください。" />
         <div class="social-grid">
-          <a href="contents.html" class="social-card youtube-card"><div class="social-icon">▶</div><h3>YouTube</h3><p class="social-category">MUSIC VIDEOS / SHORTS</p><p>オリジナル楽曲やミュージックビデオ、ショート動画を公開。</p><span>VISIT CHANNEL →</span></a>
-          <a href="contents.html" class="social-card instagram-card"><div class="social-icon">◎</div><h3>Instagram</h3><p class="social-category">PHOTOS / REELS</p><p>キャラクターや作品、EMOTiONの日常を発信。</p><span>FOLLOW US →</span></a>
-          <a href="contents.html" class="social-card tiktok-card"><div class="social-icon">♪</div><h3>TikTok</h3><p class="social-category">SHORT VIDEOS</p><p>音楽とキャラクターで楽しむショートコンテンツ。</p><span>FOLLOW US →</span></a>
-          <a href="contents.html" class="social-card x-card"><div class="social-icon">𝕏</div><h3>X</h3><p class="social-category">NEWS / UPDATES</p><p>最新情報や制作活動のお知らせを発信。</p><span>FOLLOW US →</span></a>
+          <a href="/vue.html?page=contents" class="social-card youtube-card"><div class="social-icon">▶</div><h3>YouTube</h3><p class="social-category">MUSIC VIDEOS / SHORTS</p><p>オリジナル楽曲やミュージックビデオ、ショート動画を公開。</p><span>VISIT CHANNEL →</span></a>
+          <a href="/vue.html?page=contents" class="social-card instagram-card"><div class="social-icon">◎</div><h3>Instagram</h3><p class="social-category">PHOTOS / REELS</p><p>キャラクターや作品、EMOTiONの日常を発信。</p><span>FOLLOW US →</span></a>
+          <a href="/vue.html?page=contents" class="social-card tiktok-card"><div class="social-icon">♪</div><h3>TikTok</h3><p class="social-category">SHORT VIDEOS</p><p>音楽とキャラクターで楽しむショートコンテンツ。</p><span>FOLLOW US →</span></a>
+          <a href="/vue.html?page=contents" class="social-card x-card"><div class="social-icon">𝕏</div><h3>X</h3><p class="social-category">NEWS / UPDATES</p><p>最新情報や制作活動のお知らせを発信。</p><span>FOLLOW US →</span></a>
         </div>
-        <div class="contents-more"><CommonButton href="contents.html" label="VIEW ALL CONTENTS →" appearance="hero" /></div>
+        <div class="contents-more"><CommonButton href="/vue.html?page=contents" label="VIEW ALL CONTENTS →" appearance="hero" /></div>
       </section>
     </main>
   </div>
