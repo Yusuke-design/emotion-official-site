@@ -49,7 +49,7 @@ const members = [
     description: "真面目・堅実・誠実をモットーとする人物。冷静な視点と探究心を持ち、EMOTiONの世界を支える。",
     image: kyoyaImage,
     imageAlt: "KYOYA",
-    href: "members.html",
+    href: "/vue.html?page=members",
     theme: "kyoya",
   },
   {
@@ -58,7 +58,7 @@ const members = [
     description: "明るく自由奔放な盛り上げ担当。人を楽しませることが大好き。音楽や企画を通して、みんなに笑顔を届ける。",
     image: cocoImage,
     imageAlt: "CoCo",
-    href: "members.html",
+    href: "/vue.html?page=members",
     theme: "coco",
   },
 ];
@@ -288,7 +288,7 @@ onBeforeUnmount(() => {
         <div class="home-member-grid">
           <CharacterCard v-for="member in members" :key="member.name" v-bind="member" />
         </div>
-        <div class="members-more"><CommonButton href="members.html" label="VIEW ALL MEMBERS →" appearance="hero" /></div>
+        <div class="members-more"><CommonButton href="/vue.html?page=members" label="VIEW ALL MEMBERS →" appearance="hero" /></div>
       </section>
 
       <section id="music" class="section music">

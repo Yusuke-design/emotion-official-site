@@ -6,6 +6,7 @@ import Footer from "./components/Footer.vue";
 import Header from "./components/Header.vue";
 import MusicCard from "./components/MusicCard.vue";
 import Home from "./pages/Home.vue";
+import Members from "./pages/Members.vue";
 import Music from "./pages/Music.vue";
 import PageHero from "./components/PageHero.vue";
 import PageLoader from "./components/PageLoader.vue";
@@ -21,10 +22,13 @@ import tshirtImage from "../assets/shop/emotion-tshirt.png";
 const loaderVisible = ref(false);
 const previewPage = new URLSearchParams(window.location.search).get("page");
 const showMusicPreview = previewPage === "music";
+const showMembersPreview = previewPage === "members";
 const showComponentPreview = previewPage === "components";
 onMounted(() => {
   document.title = showMusicPreview
     ? "MUSIC | EMOTiON OFFICIAL"
+    : showMembersPreview
+      ? "MEMBERS | EMOTiON OFFICIAL"
     : showComponentPreview
       ? "EMOTiON | Vue Preview"
       : "EMOTiON OFFICIAL";
@@ -89,6 +93,7 @@ const products = [
 
 <template>
   <Music v-if="showMusicPreview" />
+  <Members v-else-if="showMembersPreview" />
   <div v-else-if="showComponentPreview" class="preview-shell">
     <Header />
 
