@@ -2,6 +2,14 @@
 import { onBeforeUnmount, onMounted, ref, watch } from "vue";
 
 const props = defineProps({
+  logo: {
+    type: String,
+    default: "EMOTiON",
+  },
+  logoHref: {
+    type: String,
+    default: "index.html",
+  },
   currentPage: {
     type: String,
     default: "",
@@ -41,7 +49,7 @@ onBeforeUnmount(() => document.body.classList.remove("drawer-open"));
 
 <template>
   <header>
-    <a href="index.html" class="logo">EMOTiON</a>
+    <a :href="props.logoHref" class="logo">{{ props.logo }}</a>
 
     <button
       class="menu-toggle"

@@ -35,6 +35,60 @@ a {
   flex-direction: column;
 }
 
+.component-showcase {
+  width: min(1000px, calc(100% - 44px));
+  margin: 0 auto;
+  padding: 64px 0 90px;
+  display: grid;
+  gap: 64px;
+}
+
+.component-demo-section {
+  min-width: 0;
+}
+
+.component-demo-label {
+  margin-bottom: 18px;
+  color: var(--cyan);
+  font: 10px Orbitron, sans-serif;
+  letter-spacing: 2px;
+}
+
+.component-demo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.character-demo-grid,
+.product-demo-grid {
+  align-items: stretch;
+}
+
+.loader-preview-button {
+  margin-left: 14px;
+}
+
+.preview-footer {
+  margin-top: auto;
+}
+
+@media (max-width: 700px) {
+  .component-showcase {
+    padding: 46px 0 68px;
+    gap: 48px;
+  }
+
+  .component-demo-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .loader-preview-button {
+    margin: 16px 0 0;
+  }
+}
+
 .preview-label,
 .preview-footer {
   color: #00e5ff;
