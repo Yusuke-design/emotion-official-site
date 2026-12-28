@@ -11,6 +11,7 @@ import Contents from "./pages/Contents.vue";
 import Members from "./pages/Members.vue";
 import Music from "./pages/Music.vue";
 import Shop from "./pages/Shop.vue";
+import Diagnosis from "./pages/Diagnosis.vue";
 import PageHero from "./components/PageHero.vue";
 import PageLoader from "./components/PageLoader.vue";
 import ProductCard from "./components/ProductCard.vue";
@@ -29,6 +30,7 @@ const showMembersPreview = previewPage === "members";
 const showAboutPreview = previewPage === "about";
 const showContentsPreview = previewPage === "contents";
 const showShopPreview = previewPage === "shop";
+const showDiagnosisPreview = previewPage === "diagnosis";
 const showComponentPreview = previewPage === "components";
 onMounted(() => {
   document.title = showMusicPreview
@@ -41,9 +43,11 @@ onMounted(() => {
           ? "CONTENTS LIBRARY | EMOTiON"
           : showShopPreview
             ? "OFFICIAL STORE | EMOTiON"
-            : showComponentPreview
-              ? "EMOTiON | Vue Preview"
-              : "EMOTiON OFFICIAL";
+            : showDiagnosisPreview
+              ? "EMOTiON性格診断 | EMOTiON OFFICIAL"
+              : showComponentPreview
+                ? "EMOTiON | Vue Preview"
+                : "EMOTiON OFFICIAL";
 });
 let loaderTimer;
 
@@ -109,6 +113,7 @@ const products = [
   <About v-else-if="showAboutPreview" />
   <Contents v-else-if="showContentsPreview" />
   <Shop v-else-if="showShopPreview" />
+  <Diagnosis v-else-if="showDiagnosisPreview" />
   <div v-else-if="showComponentPreview" class="preview-shell">
     <Header />
 
