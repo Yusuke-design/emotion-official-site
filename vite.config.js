@@ -4,6 +4,13 @@ import { resolve } from "node:path";
 
 export default defineConfig({
   plugins: [vue()],
+  // During Vue page development, send API requests to the existing local Worker.
+  // This proxy is used only by Vite's dev server and does not affect production.
+  server: {
+    proxy: {
+      "/api": "http://127.0.0.1:8787",
+    },
+  },
   // Keep the Vue starter separate from the existing static pages until they
   // are migrated intentionally. Cloudflare deployment still uses Wrangler.
   build: {

@@ -5,6 +5,7 @@ import CommonButton from "./components/CommonButton.vue";
 import Footer from "./components/Footer.vue";
 import Header from "./components/Header.vue";
 import MusicCard from "./components/MusicCard.vue";
+import Music from "./pages/Music.vue";
 import PageHero from "./components/PageHero.vue";
 import PageLoader from "./components/PageLoader.vue";
 import ProductCard from "./components/ProductCard.vue";
@@ -17,6 +18,7 @@ import tumblerImage from "../assets/shop/tumbler.png";
 import tshirtImage from "../assets/shop/emotion-tshirt.png";
 
 const loaderVisible = ref(false);
+const showMusicPreview = new URLSearchParams(window.location.search).get("page") === "music";
 let loaderTimer;
 
 function previewLoader() {
@@ -76,7 +78,8 @@ const products = [
 </script>
 
 <template>
-  <div class="preview-shell">
+  <Music v-if="showMusicPreview" />
+  <div v-else class="preview-shell">
     <Header />
 
     <PageHero
