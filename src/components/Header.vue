@@ -9,14 +9,14 @@ const props = defineProps({
   items: {
     type: Array,
     default: () => [
-      { href: "/index.html", label: "01 / HOME", page: "home" },
-      { href: "/about.html", label: "02 / ABOUT", page: "about" },
-      { href: "/members.html", label: "03 / MEMBERS", page: "members" },
-      { href: "/music.html", label: "04 / MUSIC", page: "music" },
-      { href: "/contents.html", label: "05 / CONTENTS", page: "contents" },
-      { href: "/diagnosis.html", label: "06 / PERSONALITY DIAGNOSIS", page: "diagnosis" },
-      { href: "/shop.html", label: "07 / SHOP", page: "shop" },
-      { href: "/contact.html", label: "08 / CONTACT", page: "contact" },
+      { href: "index.html", label: "01 / HOME", page: "home" },
+      { href: "about.html", label: "02 / ABOUT", page: "about" },
+      { href: "members.html", label: "03 / MEMBERS", page: "members" },
+      { href: "music.html", label: "04 / MUSIC", page: "music" },
+      { href: "contents.html", label: "05 / CONTENTS", page: "contents" },
+      { href: "diagnosis.html", label: "06 / PERSONALITY DIAGNOSIS", page: "diagnosis" },
+      { href: "shop.html", label: "07 / SHOP", page: "shop" },
+      { href: "contact.html", label: "08 / CONTACT", page: "contact" },
     ],
   },
 });
@@ -41,7 +41,7 @@ onBeforeUnmount(() => document.body.classList.remove("drawer-open"));
 
 <template>
   <header>
-    <a href="/index.html" class="logo">EMOTiON</a>
+    <a href="index.html" class="logo">EMOTiON</a>
 
     <button
       class="menu-toggle"

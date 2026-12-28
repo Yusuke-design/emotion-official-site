@@ -11,7 +11,7 @@
       <a class="preview-link" href="/index.html">既存サイトへ戻る <span aria-hidden="true">↗</span></a>
     </main>
 
-    <Footer class="preview-footer">EMOTiON OFFICIAL / VUE PREVIEW</Footer>
+    <Footer class="preview-footer" />
   </div>
 </template>
 
