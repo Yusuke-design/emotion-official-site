@@ -262,6 +262,7 @@ onBeforeUnmount(() => {
           <p class="description">AIの力を使ってでも、人の心を動かすエンタメを作る。<br />音楽と創造力で、新しい感動を生み出す。</p>
           <div class="home-hero-actions">
             <CommonButton href="#about" label="DISCOVER MORE →" appearance="hero" />
+            <CommonButton href="/vue.html?page=about" label="ABOUT ↗" appearance="hero" />
             <CommonButton href="/vue.html?page=music" label="MUSIC ↗" appearance="hero" />
             <CommonButton href="contents.html" label="CONTENTS ↗" appearance="hero" />
           </div>

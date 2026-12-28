@@ -18,7 +18,7 @@ const props = defineProps({
     type: Array,
     default: () => [
       { href: "index.html", label: "01 / HOME", page: "home" },
-      { href: "about.html", label: "02 / ABOUT", page: "about" },
+      { href: "/vue.html?page=about", label: "02 / ABOUT", page: "about" },
       { href: "/vue.html?page=members", label: "03 / MEMBERS", page: "members" },
       { href: "/vue.html?page=music", label: "04 / MUSIC", page: "music" },
       { href: "contents.html", label: "05 / CONTENTS", page: "contents" },
